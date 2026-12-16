@@ -1,11 +1,5 @@
+# The site is hosted on Cloudflare Pages (see wrangler.jsonc). Netlify only redirects the old
+# address, abisheksridharan.netlify.app, which is still printed on resumes and profiles.
 [build]
-  command = "npm run build"
-  publish = "dist"
-
-# Buddy's AI endpoint (/api/buddy) is routed and rate-limited by the `config` export in
-# netlify/functions/buddy.mts; Netlify does not allow function rate limits in this file.
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  command = "echo redirect only"
+  publish = "netlify-redirect"

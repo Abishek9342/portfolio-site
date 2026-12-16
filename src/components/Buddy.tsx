@@ -10,8 +10,8 @@ import './Buddy.css';
 // questions offered after every reply. Other parts of the site
 // (the terminal's ask/buddy command) open it by dispatching OPEN_BUDDY_EVENT, optionally with a question.
 
-// Questions the answer bank can't handle go to the Claude-backed /api/buddy
-// (netlify/functions/buddy.mts, rate-limited and capped per day). Set false to go FAQ-only.
+// Questions the answer bank can't handle go to /api/buddy, backed by Cloudflare Workers AI
+// (functions/api/buddy.ts, rate-limited and capped per day). Set false to go FAQ-only.
 const AI_FALLBACK = true;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

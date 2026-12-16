@@ -14,7 +14,7 @@ const intro: Entry[] = [
   { kind: 'out', text: 'python · typescript · fastapi · react' },
   { kind: 'out', text: 'aws lambda · gcp · langchain' },
   { kind: 'cmd', text: 'status --current' },
-  { kind: 'accent', text: 'building prpl @ pothys retail' },
+  { kind: 'accent', text: 'building finance automation @ pothys' },
 ];
 
 const sections: Record<string, string> = {

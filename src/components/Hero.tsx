@@ -17,7 +17,7 @@ const LINES = [
   'Hands-on with Claude, MCP, RAG, function calling and evaluation suites, picked for the job rather than the hype.',
   'Domain depth in finance automation: GST, reconciliations and ERP integrations, not just generic chatbots.',
   'I build alongside the people who use the result, and measure success by the manual work that disappears.',
-  'Beyond the day job: an open-source PyPI tool, public Kaggle datasets, a live multiplayer app and client websites.',
+  'Beyond the day job: an open Tamil speech model, a PyPI tool, Kaggle datasets, a live multiplayer app and client websites.',
   'Looking for teams that want AI in production, judged by results rather than demos.',
 ];
 const TOKENS = LINES.map((l) => l.split(/(?<= )/));

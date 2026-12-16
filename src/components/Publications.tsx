@@ -25,7 +25,7 @@ export function Publications() {
         <SectionEyebrow num="04" label="Publications & open source" />
         <h2 className="section-title">Publications</h2>
 
-        <div className="publications-grid publications-grid-2">
+        <div className="publications-grid publications-grid-top">
           {publications.map((pub) => (
             <PubCard pub={pub} key={pub.title} />
           ))}

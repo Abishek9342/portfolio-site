@@ -39,8 +39,8 @@
   width: fit-content;
 }
 
-.publications-grid-2 {
-  grid-template-columns: repeat(2, 1fr);
+.publications-grid-top {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .pub-subhead {
@@ -70,6 +70,10 @@
 @media (max-width: 900px) {
   .publications-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .publications-grid-top {
+    grid-template-columns: 1fr;
   }
 }
 

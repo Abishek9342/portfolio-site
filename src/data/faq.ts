@@ -1,4 +1,4 @@
-import { datasets, experience, freelanceProjects, freelanceWhatsappUrl, profile, skillGroups, whatsappUrl } from './content';
+import { datasets, experience, freelanceProjects, freelanceWhatsappUrl, profile, siteUrl, skillGroups, whatsappUrl } from './content';
 
 // Buddy's answer bank. Every answer uses only facts already on the site (content.ts) or the
 // resume; never add numbers or claims that aren't on record there.
@@ -299,8 +299,8 @@ export const faqs: Faq[] = [
     q: 'What AI work has he done?',
     keywords: ['ai', 'llm', 'llms', 'genai', 'generative', 'artificial', 'intelligence', 'ml', 'machine', 'learning'],
     answer:
-      'Plenty: a finance assistant using function calling over live data, scheduled agents with a maker/checker check, a legal RAG platform (truAI), an MCP server exposing tools to Claude, AI-assisted bank statement mapping, a two-level LLM memory that cut token cost ~60%, and an offline-capable PII scanner (truScanner).',
-    next: ['agents', 'rag', 'claude'],
+      'Plenty: a finance assistant using function calling over live data, scheduled agents with a maker/checker check, a legal RAG platform (truAI), an MCP server exposing tools to Claude, AI-assisted bank statement mapping, a two-level LLM memory that cut token cost ~60%, an offline-capable PII scanner (truScanner), and ADA, his own open-source Tamil and English speech-to-text model.',
+    next: ['agents', 'ada', 'rag'],
   },
   {
     id: 'agents',
@@ -343,8 +343,8 @@ export const faqs: Faq[] = [
     q: 'Can his AI tools run offline?',
     keywords: ['offline', 'local', 'locally', 'quantised', 'quantized', 'private', 'without', 'internet'],
     answer:
-      'truScanner can. It has a three-tier LLM fallback: AWS Bedrock in the cloud, Ollama on your machine, and local quantised models, so it still works with no internet connection.',
-    next: ['truscanner', 'ai-tools', 'opensource'],
+      'Yes. truScanner has a three-tier LLM fallback: AWS Bedrock in the cloud, Ollama on your machine, and local quantised models, so it still works with no internet connection. ADA-STT, his speech-to-text model, also runs fully offline on a laptop CPU once it is downloaded.',
+    next: ['truscanner', 'ada', 'opensource'],
   },
   {
     id: 'safe-ai',
@@ -449,8 +449,16 @@ export const faqs: Faq[] = [
     q: 'Does he contribute to open source?',
     keywords: ['open', 'source', 'opensource', 'pypi', 'package', 'library', 'contribute', 'contributor'],
     answer:
-      "Yes. He published truScanner on PyPI, an open-source CLI that finds personal and financial data in codebases: https://pypi.org/project/truscanner. He also shares public datasets on Kaggle.",
-    next: ['truscanner', 'github', 'kaggle'],
+      "Yes. He published truScanner on PyPI, an open-source CLI that finds personal and financial data in codebases: https://pypi.org/project/truscanner. He also released ADA-STT, an open Tamil and English speech-to-text model, on Hugging Face, and shares public datasets on Kaggle.",
+    next: ['ada', 'truscanner', 'kaggle'],
+  },
+  {
+    id: 'ada',
+    topic: 'opensource',
+    q: 'What is ADA, his Tamil speech model?',
+    keywords: ['ada', 'speech', 'tamil', 'voice', 'audio', 'stt', 'asr', 'transcribe', 'transcription', 'whisper', 'huggingface', 'hugging', 'translation', 'translate', 'train', 'trained', 'training', 'finetune', 'finetuned', 'tune', 'tuned', 'tuning'],
+    answer: `ADA is his personal project. ${plain(project('ADA').description)} Get it here: ${project('ADA').link} or with pip: https://pypi.org/project/ada-speech`,
+    next: ['offline', 'opensource', 'playroom'],
   },
   {
     id: 'playroom',
@@ -465,7 +473,7 @@ export const faqs: Faq[] = [
     topic: 'opensource',
     q: 'Does he build websites for businesses?',
     keywords: ['freelance', 'website', 'websites', 'site', 'business', 'shop', 'cafe', 'clinic', 'nursery', 'cart', 'client', 'hire', 'build', 'static', 'samples', 'price', 'cost'],
-    answer: `Yes, he builds websites for small businesses: fast on phones, with ordering, booking and enquiries that land on WhatsApp. See the five live samples (${freelanceProjects.map((p) => p.niche.toLowerCase()).join(', ')}) at https://abisheksridharan.netlify.app/#freelance and message him here for a quote: ${freelanceWhatsappUrl}`,
+    answer: `Yes, he builds websites for small businesses: fast on phones, with ordering, booking and enquiries that land on WhatsApp. See the five live samples (${freelanceProjects.map((p) => p.niche.toLowerCase()).join(', ')}) at ${siteUrl}/#freelance and message him here for a quote: ${freelanceWhatsappUrl}`,
     next: ['playroom', 'contact', 'about'],
   },
   {

@@ -3,6 +3,23 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-16: moved from Netlify to Cloudflare Pages, ADA added
+
+- Hosting: Cloudflare Pages project `abisheksridharan` -> https://abisheksridharan.pages.dev (direct upload).
+  **A push to GitHub no longer publishes: run `npm run deploy`.** Preview: `npx wrangler pages deploy --branch preview`.
+- Netlify now only 301-redirects the old address, path kept (`netlify.toml`, `netlify-redirect/_redirects`). Keep that
+  site: the resume PDF links to it. To roll back, restore the previous `netlify.toml` and `netlify/` from git.
+- Buddy's AI: the Netlify function used Claude through Netlify's AI Gateway, which does not exist on Cloudflare.
+  Now `functions/api/buddy.ts` on Workers AI (Llama 3.3 70B, free daily allowance, no key). Limits in KV `buddy-usage`:
+  60 answers a day, 6 a minute per visitor. FAQ answers are unchanged and still come first. `npm run dev` has no AI.
+- Content: ADA (Tamil/English speech model) in Personal projects, Publications, Buddy FAQ `ada`, hero line; skills add
+  Whisper, Hugging Face, Cloudflare Workers. Numbers are from the public Hugging Face card. Links go to Hugging Face and
+  PyPI because github.com/Abishek9342/ada-speech is 404 to the public.
+- Terminal "building prpl" -> "building finance automation". Buddy launcher moved down (no Netlify badge now).
+- Checks: new `scripts/check-live.mjs <url> [shots]` plus site-templates `check-portfolio.mjs`.
+- Open: ADA is not on the resume; resume link still the old address; ADA Lab and the Balance Beyond client site are
+  left off until the owner OKs them; when ADA-Translate ships, update the "Now training" sentence.
+
 
 ## 2026-11-26: scrollbar, Pothys rewrite, rotating intro, new resume (PUSHED, LIVE)
 
@@ -165,9 +182,9 @@ checked, and whether it is live.
 
 | What | Where |
 |---|---|
-| Live site | https://abisheksridharan.netlify.app/ |
+| Live site | https://abisheksridharan.pages.dev/ |
 | Source repo | https://github.com/Abishek9342/portfolio-site (branch `main`) |
-| Hosting | Netlify, auto-builds and publishes every push to `main` (`netlify.toml`: `npm run build`, publish `dist/`) |
+| Hosting | Cloudflare Pages, published with `npm run deploy` (`wrangler.jsonc`); Netlify only redirects the old address |
 | Local copy | `C:\Users\ai_en\OneDrive\Documents\Finance\Personal\portfolio-site` |
 | Resume source | `C:\Users\ai_en\OneDrive\Documents\Finance\Personal\Resume\Abishek-resume.pdf` (copied to `public/Abishek-resume.pdf` for the download button) |
 

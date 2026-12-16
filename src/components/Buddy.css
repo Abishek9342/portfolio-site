@@ -3,7 +3,7 @@
 .buddy-launcher {
   position: fixed;
   right: 22px;
-  bottom: 76px; /* sits above Netlify's "Powered by Netlify" badge in the corner */
+  bottom: 22px;
   z-index: 250;
   display: inline-flex;
   align-items: center;
@@ -47,10 +47,10 @@
 .buddy-panel {
   position: fixed;
   right: 22px;
-  bottom: 138px;
+  bottom: 84px;
   z-index: 250;
   width: 370px;
-  height: min(560px, calc(100vh - 174px));
+  height: min(560px, calc(100vh - 120px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -298,14 +298,14 @@
 @media (max-width: 480px) {
   .buddy-launcher {
     right: 14px;
-    bottom: 66px;
+    bottom: 14px;
   }
 
   .buddy-panel {
     right: 8px;
     left: 8px;
-    bottom: 124px;
+    bottom: 72px;
     width: auto;
-    height: min(560px, calc(100dvh - 144px));
+    height: min(560px, calc(100dvh - 92px));
   }
 }

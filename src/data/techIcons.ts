@@ -25,6 +25,8 @@ import {
   siLinux,
   siSap,
   siLocust,
+  siHuggingface,
+  siCloudflareworkers,
 } from 'simple-icons';
 
 export type TechIcon = {
@@ -65,4 +67,6 @@ export const techIcons: Record<string, TechIcon> = {
   Linux: icon(siLinux),
   'SAP OData': icon(siSap),
   Locust: icon(siLocust),
+  'Hugging Face': icon(siHuggingface),
+  'Cloudflare Workers': icon(siCloudflareworkers),
 };

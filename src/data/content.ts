@@ -1,3 +1,6 @@
+// Where the site is hosted (Cloudflare Pages). index.html has its own copy in og:url.
+export const siteUrl = 'https://abisheksridharan.pages.dev';
+
 export const profile = {
   name: 'Abishek S',
   role: 'AI Engineer',
@@ -100,6 +103,13 @@ export const experience: Experience[] = [
     dates: 'Oct 2026 – Present',
     projects: [
       {
+        title: 'ADA: Tamil and English Speech Models',
+        tags: ['PyTorch', 'Whisper', 'CTranslate2', 'Hugging Face', 'Python'],
+        description:
+          "Trained and released an **open-source speech-to-text model for Tamil and English** that runs on a normal laptop CPU, with no GPU and no internet. It is Whisper small (244M parameters) fine-tuned on **539 hours of public speech** and compressed to 253 MB. On Tamil speakers it never heard in training it gets **4 to 5% of characters wrong, against 11 to 14% for Whisper large-v3**, a model six times its size, and it transcribes **about 2.5 times faster than real time**. Published on Hugging Face and PyPI under the MIT licence. Now training: one small model that translates both ways between Tamil and English.",
+        link: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m',
+      },
+      {
         title: 'Playroom: Multiplayer Games App',
         tags: ['React', 'Cloudflare Workers', 'Durable Objects', 'D1', 'WebRTC'],
         description:
@@ -114,7 +124,7 @@ export const skillGroups: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
   {
     label: 'AI & LLMs',
-    items: ['Anthropic Claude', 'LangChain', 'AWS Bedrock', 'Google Vertex AI', 'RAG', 'LLM Agents', 'Ollama', 'PyTorch', 'TensorFlow'],
+    items: ['Anthropic Claude', 'LangChain', 'AWS Bedrock', 'Google Vertex AI', 'RAG', 'LLM Agents', 'Ollama', 'PyTorch', 'TensorFlow', 'Whisper', 'Hugging Face'],
   },
   {
     label: 'Backend & APIs',
@@ -122,7 +132,7 @@ export const skillGroups: { label: string; items: string[] }[] = [
   },
   { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'] },
   { label: 'Databases', items: ['PostgreSQL', 'Supabase', 'DynamoDB', 'ChromaDB'] },
-  { label: 'Cloud & DevOps', items: ['GCP', 'AWS Lambda', 'Docker', 'nginx', 'Linux', 'GitHub Actions', 'Git'] },
+  { label: 'Cloud & DevOps', items: ['GCP', 'AWS Lambda', 'Cloudflare Workers', 'Docker', 'nginx', 'Linux', 'GitHub Actions', 'Git'] },
   { label: 'Testing', items: ['Pytest', 'Locust'] },
 ];
 
@@ -139,6 +149,12 @@ export const publications: Publication[] = [
     detail: 'WiSPNET 2025, SSN College of Engineering, Chennai. Published on IEEE Xplore.',
     link: 'https://ieeexplore.ieee.org/document/11005349/',
     linkLabel: 'View on IEEE Xplore',
+  },
+  {
+    title: 'ADA-STT Tamil v1.0',
+    detail: 'Open-source Tamil and English speech-to-text model that runs on a laptop CPU. MIT licence, also on PyPI as ada-speech.',
+    link: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m',
+    linkLabel: 'View on Hugging Face',
   },
   {
     title: 'truScanner v0.2.10',
