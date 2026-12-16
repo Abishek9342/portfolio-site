@@ -3,6 +3,35 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-16 (evening): Buddy removed, Publications by platform with live download counts (LIVE, owner approved: this is the main version)
+
+- Buddy removed completely on the owner's request ("answers only prebuilt stuff"): UI, FAQ, /api/buddy, AI binding.
+  Its KV store `buddy-usage` was deleted after the deploy.
+- Publications is now one dark section: IEEE paper banner, then Kaggle, Hugging Face and PyPI panels (`platforms` and
+  `paper` in content.ts). Hugging Face profile added to Contact.
+- **Scheduled job (already running):** Worker `portfolio-stats` (`stats-worker/`, `npm run deploy:stats`), cron every
+  30 min, reads public counts (no keys) into KV `portfolio-stats`; `functions/api/stats.ts` serves them. A site that is
+  down keeps its last good numbers. First run on Cloudflare verified for all three sites.
+- Resume (2026-12-16) with ADA, Playroom and Hugging Face is LIVE on both the old live layout and the preview.
+- Owner's rule: no "updated x min ago" tag.
+- Owner's rule: NO counts on individual items, only one rounded total per platform (210+, 1,000+, 4,500+).
+- Count meanings: Hugging Face and Kaggle datasets = all time; PyPI = last 180 days (PyPI has no all-time figure). Kaggle
+  has no public count for models. A NEW model/dataset is counted in the totals by itself but needs a line in content.ts.
+
+## 2026-12-16 (later): page restructured, freelance removed (LIVE)
+
+- Went live the same day after the owner's OK. Steps for next time: commit, push, `npm run deploy`,
+  `node scripts/check-live.mjs https://abisheksridharan.pages.dev`.
+- Order is now Experience (jobs only) > Projects (new: ADA, Playroom) > Research and datasets > Skills > Contact.
+- `content.ts`: every project has `summary` (always visible) and `description` (behind "Details", also Buddy's source).
+  Own projects moved to `ownProjects` with facts + links. ADA/truScanner no longer repeated under publications.
+- Freelance section removed on the owner's request (component, data, nav, Buddy FAQ, hero line). The sample sites in
+  public/work/ are still served at /work/<name>/ so links already sent keep working; their "All samples" link now just
+  opens the portfolio. site-templates `check-portfolio.mjs` expects the old section, so it no longer applies here.
+- Page height at 390px: 12,672 -> 7,330. Checked at 360/390/820/1440 with `check-live.mjs` + `scripts/shot.mjs`.
+- LIVE already: resume PDF with the new portfolio link (commit pushed). Links also updated in portfolio-v3,
+  site-templates gallery and ada-speech dashboard (uncommitted there).
+
 ## 2026-12-16: moved from Netlify to Cloudflare Pages, ADA added
 
 - Hosting: Cloudflare Pages project `abisheksridharan` -> https://abisheksridharan.pages.dev (direct upload).

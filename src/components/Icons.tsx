@@ -1,3 +1,5 @@
+import { siHuggingface } from 'simple-icons';
+
 type IconProps = { size?: number; className?: string };
 
 export function GithubIcon({ size = 16, className }: IconProps) {
@@ -33,6 +35,14 @@ export function KaggleIcon({ size = 16, className }: IconProps) {
       0-.35-.03-.46-.13a1.6 1.6 0 01-.32-.34l-3.36-4.35-.94.9v3.4c0 .3-.24.42-.53.42H5.4c-.29
       0-.53-.12-.53-.42V.5c0-.3.24-.5.53-.5H7.3c.29 0 .53.2.53.5v9.14l3.99-4.14c.11-.12.24-.24.38-.34.14-.1.32-.15.53-.15h2.72c.2
       0 .33.09.38.24a.4.4 0 01-.09.4l-4.53 4.45 4.87 6.36c.1.13.13.28.09.4a.4.4 0 01-.4.13z" />
+    </svg>
+  );
+}
+
+export function HuggingFaceIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d={siHuggingface.path} />
     </svg>
   );
 }

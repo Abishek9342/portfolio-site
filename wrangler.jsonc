@@ -1,11 +1,11 @@
 {
   // Cloudflare Pages project: https://abisheksridharan.pages.dev
-  // functions/ holds the server code (/api/buddy). Deploy with `npm run deploy`.
+  // functions/ holds the server code (/api/stats). Deploy with `npm run deploy`.
   "name": "abisheksridharan",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
-  // Buddy's AI fallback (free daily allowance, no API key).
-  "ai": { "binding": "AI" },
-  // Buddy's usage counters.
-  "kv_namespaces": [{ "binding": "BUDDY_USAGE", "id": "5d37cc62fb2941cc8d8c8670562b9cb5" }]
+  "kv_namespaces": [
+    // Download counts, written every 30 minutes by stats-worker/.
+    { "binding": "STATS", "id": "d15e589ce3c040b3b9cd6e07401a730f" }
+  ]
 }

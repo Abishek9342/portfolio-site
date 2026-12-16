@@ -1,5 +1,5 @@
 import { profile, whatsappUrl } from '../data/content';
-import { GithubIcon, KaggleIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from './Icons';
+import { GithubIcon, HuggingFaceIcon, KaggleIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from './Icons';
 import { SectionEyebrow } from './SectionEyebrow';
 import './Contact.css';
 
@@ -12,7 +12,7 @@ export function Contact() {
         <div className="contact-card card">
           <h2 className="contact-title">Let's talk</h2>
           <p className="contact-sub">
-            Reach out directly by email, or find me on GitHub, LinkedIn, WhatsApp and Kaggle.
+            Reach out directly by email, or find me on any of these.
           </p>
 
           <div className="contact-social">
@@ -37,6 +37,10 @@ export function Contact() {
             <a href={profile.kaggle} target="_blank" rel="noreferrer" aria-label="Kaggle">
               <KaggleIcon size={18} />
               <span>Kaggle</span>
+            </a>
+            <a href={profile.huggingface} target="_blank" rel="noreferrer" aria-label="Hugging Face">
+              <HuggingFaceIcon size={18} />
+              <span>Hugging Face</span>
             </a>
           </div>
         </div>

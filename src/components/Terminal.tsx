@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { experience, profile, publications, skillGroups } from '../data/content';
-import { openBuddy } from './buddyEvent';
+import { experience, ownProjects, paper, platforms, profile, skillGroups } from '../data/content';
 
 // A small working shell in the hero: visitors can type commands and get real answers from
 // the site content. The intro lines are the same ones the static terminal used to show.
@@ -20,6 +19,7 @@ const intro: Entry[] = [
 const sections: Record<string, string> = {
   home: 'top',
   experience: 'experience',
+  projects: 'projects',
   skills: 'skills',
   publications: 'publications',
   contact: 'contact',
@@ -29,10 +29,11 @@ const links: Record<string, string> = {
   github: profile.github,
   linkedin: profile.linkedin,
   kaggle: profile.kaggle,
+  huggingface: profile.huggingface,
   pypi: 'https://pypi.org/project/truscanner',
 };
 
-const COMMANDS = ['help', 'ask', 'buddy', 'about', 'projects', 'skills', 'papers', 'resume', 'contact', 'open', 'goto', 'clear', 'sudo hire abishek'];
+const COMMANDS = ['help', 'about', 'projects', 'skills', 'papers', 'resume', 'contact', 'open', 'goto', 'clear', 'sudo hire abishek'];
 
 function link(href: string, label: string) {
   return (
@@ -54,15 +55,14 @@ function run(raw: string): Entry[] | 'clear' {
     case 'ls':
       return [
         { kind: 'muted', text: 'available commands:' },
-        { kind: 'out', text: 'ask <q>     ask Buddy, my assistant' },
         { kind: 'out', text: 'about       who I am' },
         { kind: 'out', text: 'projects    what I have built' },
         { kind: 'out', text: 'skills      my stack' },
-        { kind: 'out', text: 'papers      publications & open source' },
+        { kind: 'out', text: 'papers      papers, models, datasets' },
         { kind: 'out', text: 'resume      download my resume' },
         { kind: 'out', text: 'contact     ways to reach me' },
-        { kind: 'out', text: 'open <github|linkedin|kaggle|pypi>' },
-        { kind: 'out', text: 'goto <experience|skills|publications|contact>' },
+        { kind: 'out', text: 'open <github|linkedin|kaggle|huggingface|pypi>' },
+        { kind: 'out', text: 'goto <experience|projects|publications|skills|contact>' },
         { kind: 'out', text: 'clear       wipe the screen' },
       ];
     case 'about':
@@ -73,7 +73,7 @@ function run(raw: string): Entry[] | 'clear' {
         { kind: 'out', text: 'before: 4 AI SaaS products @ CobuildX.ai.' },
       ];
     case 'projects':
-      return experience.flatMap((job) => [
+      return [...experience, { company: 'My own', dates: 'Oct 2026 – Present', projects: ownProjects }].flatMap((job) => [
         { kind: 'accent' as const, text: `${job.company.toLowerCase()} (${job.dates.toLowerCase()})` },
         ...job.projects.map((p) => ({ kind: 'out' as const, text: `  · ${p.title}` })),
       ]);
@@ -81,7 +81,14 @@ function run(raw: string): Entry[] | 'clear' {
       return skillGroups.map((g) => ({ kind: 'out' as const, text: `${g.label.toLowerCase().padEnd(14)}${g.items.join(', ')}` }));
     case 'papers':
     case 'publications':
-      return publications.map((p) => ({ kind: 'out' as const, text: p.link ? link(p.link, p.title) : p.title }));
+      return [
+        { kind: 'accent', text: 'ieee xplore' },
+        { kind: 'out', text: link(paper.link, paper.name) },
+        ...platforms.flatMap((p) => [
+        { kind: 'accent' as const, text: p.name.toLowerCase() },
+        ...p.items.map((i) => ({ kind: 'out' as const, text: link(i.link, i.title) })),
+        ]),
+      ];
     case 'resume':
     case 'cv': {
       const a = document.createElement('a');
@@ -109,10 +116,6 @@ function run(raw: string): Entry[] | 'clear' {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
       return [{ kind: 'muted', text: `→ ${arg}` }];
     }
-    case 'ask':
-    case 'buddy':
-      openBuddy(input.slice(cmd.length).trim() || undefined);
-      return [{ kind: 'accent', text: arg ? 'asking buddy …' : 'buddy is listening →' }];
     case 'clear':
       return 'clear';
     case 'sudo':
@@ -218,7 +221,7 @@ export function Terminal() {
       </div>
       {!used && (
         <div className="terminal-chips">
-          {['help', 'projects', 'buddy', 'sudo hire abishek'].map((c) => (
+          {['help', 'projects', 'papers', 'sudo hire abishek'].map((c) => (
             <button
               type="button"
               key={c}

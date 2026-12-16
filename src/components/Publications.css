@@ -1,84 +1,264 @@
-.publications-grid {
+/* The one dark section: the paper across the top, then Kaggle beside Hugging Face and PyPI. Colours are the hero terminal's. */
+.pub-section {
+  --panel: #2a2721;
+  --line: #3d3930;
+  --light: #f4f0e7;
+  --soft: #b9b2a4;
+  margin: 24px 0;
+  background: #1c1a16;
+  color: var(--soft);
+}
+
+.pub-section .section-title {
+  color: var(--light);
+}
+
+.pub-section .eyebrow {
+  color: #e0966f;
+}
+
+.pub-section .eyebrow-num {
+  color: var(--soft);
+}
+
+.pub-section .eyebrow-rule {
+  background: var(--line);
+}
+
+.pub-mosaic {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.pub-item {
-  padding: 18px 18px;
-  display: flex;
-  flex-direction: column;
+.pub-panel {
+  padding: 26px 28px;
+  border-radius: var(--r-2xl);
+  background: var(--panel);
 }
 
-.pub-title {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  margin: 0;
-  line-height: 1.4;
+.pub-huggingface {
+  --brand: #ffd21e;
+  --on-brand: #1c1a16;
 }
 
-.pub-detail {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.55;
-  flex: 1;
+.pub-paper {
+  grid-column: 1 / -1;
 }
 
-.pub-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--accent);
-  font-family: var(--mono);
-  width: fit-content;
+.pub-kaggle {
+  --brand: #20beff;
+  --on-brand: #10222b;
+  grid-column: 2;
+  grid-row: 2 / span 2;
 }
 
-.publications-grid-top {
-  grid-template-columns: repeat(3, 1fr);
+.pub-pypi {
+  --brand: #ffd43b;
+  --on-brand: #2b5b84;
 }
 
-.pub-subhead {
+/* ---- Platform panels ---- */
+
+.pub-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 32px 0 14px;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
 }
 
-.pub-subhead h3 {
-  font-size: 16px;
-  margin: 0;
-}
-
-.pub-subhead a {
+.pub-brand {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  gap: 12px;
+  color: var(--light);
+}
+
+.pub-brand h3 {
+  font-size: 18px;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.pub-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.pub-total {
+  min-height: 56px; /* holds the space while the counts load */
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.pub-total strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--light);
+}
+
+.pub-items li {
+  border-top: 1px solid var(--line);
+}
+
+.pub-items a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  margin: 0 -12px;
+  padding: 13px 12px;
+  border-radius: var(--r-md);
+  transition: background 150ms ease;
+}
+
+.pub-items a:hover,
+.pub-items a:focus-visible {
+  background: #35312a;
+}
+
+.pub-item-title {
+  font-size: 14.5px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--light);
+}
+
+.pub-item-kind {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  padding: 3px 10px;
+  border: 1px solid #575145;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.pub-item-note {
+  grid-column: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ---- The paper ---- */
+
+.pub-paper {
+  display: flex;
+  flex-direction: column;
+  background: var(--grad-primary);
+  color: #fff;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pub-paper:hover {
+  transform: translateY(-3px);
+}
+
+.pub-paper-kind {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pub-paper h3 {
+  padding: 20px 0 22px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.pub-paper h3 strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.pub-paper-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 13px;
+}
+
+.pub-paper-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
 }
 
 @media (max-width: 900px) {
-  .publications-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .publications-grid-top {
-    grid-template-columns: 1fr;
+  .pub-mosaic .pub-panel {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 }
 
-@media (max-width: 560px) {
-  .publications-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  .pub-brand {
+    gap: 9px;
+  }
+
+  .pub-brand h3 {
+    font-size: 16px;
+  }
+
+  .pub-head {
+    gap: 8px;
+  }
+
+  .pub-panel {
+    padding: 22px 20px;
+  }
+
+  .pub-total strong {
+    font-size: 26px;
+  }
+
+  .pub-total span {
+    display: block;
+    max-width: 110px;
+    margin-left: auto;
+  }
+}
+
+/* Kaggle spans two rows: share the spare height between its items. */
+@media (min-width: 901px) {
+  .pub-kaggle {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pub-kaggle .pub-items {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pub-kaggle .pub-items li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .pub-kaggle .pub-items a {
+    flex: 1;
   }
 }

@@ -25,7 +25,8 @@ Hosted on Cloudflare Pages (see `wrangler.jsonc`). Pushing to `main` does not pu
 
 ```bash
 npm run deploy       # build and publish to Cloudflare
-npm run preview:cf   # run locally with the Buddy API
+npm run preview:cf   # run locally with the /api/stats function
+npm run deploy:stats # publish the job that refreshes download counts every 30 minutes
 ```
 
 The old Netlify address only redirects here (`netlify.toml`, `netlify-redirect/`).
