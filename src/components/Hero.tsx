@@ -60,7 +60,6 @@ export function Hero() {
 
   return (
     <section id="top" className="hero section">
-      <div className="dot-grid" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-copy">
           <div className="status-pill">
@@ -93,8 +92,8 @@ export function Hero() {
               <DownloadIcon size={14} />
               Download resume
             </a>
-            <a className="btn btn-secondary" href="#experience">
-              View my work
+            <a className="btn btn-secondary" href="#projects">
+              Try my work
               <ArrowUpRightIcon size={13} />
             </a>
           </div>

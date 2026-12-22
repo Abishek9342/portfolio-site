@@ -1,0 +1,162 @@
+{
+ "ta-en": [
+  {
+   "source": "உன் அப்பாவுக்கும் நாளைக்கு லீவாகத்தான் இருக்கும்",
+   "person": "Your dad will also have the day off from work.",
+   "outputs": [
+    {
+     "name": "ADA-Translate",
+     "size": "200M",
+     "text": "Your father will also be on leave tomorrow."
+    },
+    {
+     "name": "NLLB-200",
+     "size": "1.3B",
+     "text": "Your father's going to be a lee tomorrow."
+    },
+    {
+     "name": "SeamlessM4T v2",
+     "size": "2.3B",
+     "text": "Your father will be free tomorrow."
+    },
+    {
+     "name": "MADLAD-400",
+     "size": "3B",
+     "text": "Your dad's gonna be off tomorrow, too."
+    }
+   ]
+  },
+  {
+   "source": "முதலில் இண்டியா கேட்டுக்கு அப்புறம் கடைசியாக செங்கோட்டைக்குச் செல்வார்கள்",
+   "person": "To the India Gate and finally to the Red fort.",
+   "outputs": [
+    {
+     "name": "ADA-Translate",
+     "size": "200M",
+     "text": "They first go to India Gate and then finally to the Red Fort."
+    },
+    {
+     "name": "NLLB-200",
+     "size": "1.3B",
+     "text": "First they're going to India and then they're going to the Red Fort."
+    },
+    {
+     "name": "SeamlessM4T v2",
+     "size": "2.3B",
+     "text": "First to India and then to the Red Fort."
+    },
+    {
+     "name": "MADLAD-400",
+     "size": "3B",
+     "text": "First they go to India Gate, then they go to Red Fort."
+    }
+   ]
+  },
+  {
+   "source": "என்ஐடி என்ட்ரன்ஸ் எக்சாம் மாதிரி தேசிய அளவிலான தேர்வுகளும் இருக்கும்",
+   "person": "There are national tests like the NID Entrance Exam, too.",
+   "outputs": [
+    {
+     "name": "ADA-Translate",
+     "size": "200M",
+     "text": "There will also be national-level examinations modelled on the NIT entrance exam."
+    },
+    {
+     "name": "NLLB-200",
+     "size": "1.3B",
+     "text": "There will also be national level exams like the NIT entrance exam."
+    },
+    {
+     "name": "SeamlessM4T v2",
+     "size": "2.3B",
+     "text": "There will also be national level exams like NIT Entrance Exam."
+    },
+    {
+     "name": "MADLAD-400",
+     "size": "3B",
+     "text": "There will be NIIT Entrance Exams at the national level."
+    }
+   ]
+  }
+ ],
+ "en-ta": [
+  {
+   "source": "yeah i have been watching updates on the odisha cyclone for hours",
+   "person": "ஆமாம், நான் ரொம்ப​ நேரமாக ஒரிசா புயல் பற்றி நியூஸ் பார்த்துகிட்டு இருக்கேன்.",
+   "outputs": [
+    {
+     "name": "ADA-Translate",
+     "size": "200M",
+     "text": "ஆமாம், ஒடிஷா சூறாவளி குறித்த புதுப்பிப்புகளை நான் மணிக்கணக்காகப் பார்த்து வருகிறேன்."
+    },
+    {
+     "name": "NLLB-200",
+     "size": "1.3B",
+     "text": "ஆமாம். ஒடிசா புயல் குறித்த செய்திகளை மணிக்கணக்கில் பார்த்து வருகிறேன்."
+    },
+    {
+     "name": "SeamlessM4T v2",
+     "size": "2.3B",
+     "text": "ஒடிசா சூறாவளி குறித்த செய்திகளை நான் பல மணி நேரம் பார்த்துக் கொண்டிருக்கிறேன்."
+    },
+    {
+     "name": "MADLAD-400",
+     "size": "3B",
+     "text": "ஆமாம் நான் மணிநேரங்களுக்கு ஒடிசா சூறாவளியில் அப்டேட்களை பார்த்து வருகிறேன்"
+    }
+   ]
+  },
+  {
+   "source": "i hope you have registered yourself on the cowin website",
+   "person": "கோவின் இணையதளத்தில் ரெஜிஸ்டர் செய்திருக்கிறாயா?",
+   "outputs": [
+    {
+     "name": "ADA-Translate",
+     "size": "200M",
+     "text": "கோவின் இணையதளத்தில் நீங்கள் பதிவு செய்துள்ளீர்கள் என்று நம்புகிறேன்"
+    },
+    {
+     "name": "NLLB-200",
+     "size": "1.3B",
+     "text": "நீங்கள் கோவின் இணையதளத்தில் பதிவு செய்துள்ளீர்கள் என்று நம்புகிறேன்"
+    },
+    {
+     "name": "SeamlessM4T v2",
+     "size": "2.3B",
+     "text": "நீங்கள் கோவின் இணையதளத்தில் உங்களை பதிவு செய்துள்ளீர்கள் என்று நம்புகிறேன்"
+    },
+    {
+     "name": "MADLAD-400",
+     "size": "3B",
+     "text": "நீங்கள் cowin இணையதளத்தில் பதிவு செய்துள்ளீர்கள் என்று நான் நம்புகிறேன்"
+    }
+   ]
+  },
+  {
+   "source": "there are national tests like the nid entrance exam too",
+   "person": "என்ஐடி என்ட்ரன்ஸ் எக்சாம் மாதிரி தேசிய அளவிலான தேர்வுகளும் இருக்கும்.",
+   "outputs": [
+    {
+     "name": "ADA-Translate",
+     "size": "200M",
+     "text": "என்ஐடி நுழைவுத் தேர்வு போன்ற தேசியத் தேர்வுகளும் உள்ளன."
+    },
+    {
+     "name": "NLLB-200",
+     "size": "1.3B",
+     "text": "NID நுழைவுத் தேர்வு போன்ற தேசியத் தேர்வுகளும் உள்ளன."
+    },
+    {
+     "name": "SeamlessM4T v2",
+     "size": "2.3B",
+     "text": "தேசியத் தேர்வுகள் (NED) மற்றும் தேசியத் தேர்வுகள் (NED) போன்ற தேசியத் தேர்வுகளும் உள்ளன."
+    },
+    {
+     "name": "MADLAD-400",
+     "size": "3B",
+     "text": "நிட் நுழைவுத் தேர்வு போன்ற தேசியத் தேர்வுகளும் உள்ளன."
+    }
+   ]
+  }
+ ]
+}

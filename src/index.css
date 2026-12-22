@@ -139,13 +139,6 @@ button {
   color: var(--accent);
 }
 
-.eyebrow-num {
-  font-family: var(--mono);
-  font-weight: 500;
-  color: var(--muted);
-  letter-spacing: 0;
-}
-
 .eyebrow-rule {
   flex: 1;
   height: 1px;

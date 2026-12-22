@@ -22,31 +22,72 @@ check('PyPI total includes ada-translate', stats.pypi?.counts['package:ada-trans
 const pdf = await fetch(`${base}/Abishek-resume.pdf`);
 check('resume is a PDF', pdf.ok && (pdf.headers.get('content-type') || '').includes('pdf'));
 
+for (const f of ['ada/pyramid.mp3', 'ada/smoke.mp3', 'ada/lions.mp3', 'playroom/poster.webp', 'truscanner/patterns.json']) {
+  const r = await fetch(`${base}/demo/${f}`);
+  check(`demo file ${f}`, r.ok && !(r.headers.get('content-type') || '').includes('html'));
+}
+
+const missing = await fetch(`${base}/projects/no-such-page`);
+check('unknown page answers 404', missing.status === 404);
+
 const browser = await puppeteer.launch({ executablePath: join(process.env.LOCALAPPDATA, 'ms-playwright', 'chromium-1248', 'chrome-win64', 'chrome.exe'), headless: true });
 for (const width of [1440, 360]) {
   const p = await browser.newPage();
-  p.on('console', (m) => m.type() === 'error' && problems.push(`console@${width}: ${m.text()}`));
-  p.on('pageerror', (e) => problems.push(`pageerror@${width}: ${e.message}`));
+  p.on('console', (m) => m.type() === 'error' && problems.push(`console@${width}: ${m.text()} ${p.url()}`));
+  p.on('pageerror', (e) => problems.push(`pageerror@${width}: ${e.message} ${p.url()}`));
   await p.setViewport({ width, height: 900, isMobile: width < 500, hasTouch: width < 500 });
-  await p.goto(base, { waitUntil: 'networkidle0' });
-  check(`${width}: ADA card shown`, await p.evaluate(() => document.body.innerText.includes('ADA: Tamil and English Speech Models')));
-  check(`${width}: ADA-Translate card shown`, await p.evaluate(() => document.body.innerText.includes('ADA-Translate Paalam: Tamil and English Translation')));
-  check(`${width}: no netlify.app link`, await p.evaluate(() => !document.documentElement.outerHTML.includes('netlify.app')));
-  check(`${width}: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  check(`${width}: no freelance section`, await p.evaluate(() => !document.querySelector('#freelance') && !/freelance/i.test(document.body.innerText)));
-  if (out) {
-    await p.screenshot({ path: join(out, `top-${width}.png`) });
-    await (await p.$('#projects')).screenshot({ path: join(out, `projects-${width}.png`) });
-    for (const id of ['skills', 'publications']) { const el = await p.$(`#${id}`); if (el) await el.screenshot({ path: join(out, `${id}-${width}.png`) }); }
-    await p.evaluate(() => window.scrollTo(0, 0));
+  const facts = () => p.evaluate(() => ({
+    title: document.title, h1: document.querySelectorAll('h1').length,
+    sideways: document.documentElement.scrollWidth > window.innerWidth, contact: !!document.querySelector('#contact a[href="https://huggingface.co/abishek-aiml"]'),
+    banned: document.body.innerText.match(/buddy|freelance|counts updated/i)?.[0] ?? (document.documentElement.outerHTML.includes('netlify.app') ? 'netlify.app' : undefined),
+  }));
+  const good = (r) => r.h1 === 1 && !r.sideways && r.contact && !r.banned;
+  const at = () => p.evaluate(() => location.pathname);
+
+  await p.goto(base, { waitUntil: 'load' });
+  await p.waitForSelector('.pub-total strong');
+  const home = await facts();
+  check(`${width}: home ${good(home) ? '' : JSON.stringify(home)}`, good(home));
+  check(`${width}: menu order matches page order`, await p.evaluate(() => { const tops = [...document.querySelectorAll('#site-nav a')].map((a) => document.getElementById(a.hash.slice(1))?.offsetTop ?? -1); return tops.length === 6 && tops.every((t, i) => t >= 0 && (i === 0 || t > tops[i - 1])); }));
+  const pubs = await p.evaluate(() => ({ rows: document.querySelectorAll('.pub-items li').length, packages: document.querySelectorAll('.pkg').length, totals: [...document.querySelectorAll('.pub-total strong')].map((e) => e.textContent) }));
+  check(`${width}: published work and 3 rounded totals (${JSON.stringify(pubs)})`, pubs.rows === 7 && pubs.packages === 3 && pubs.totals.length === 3 && pubs.totals.every((t) => /^[\d,]+0\+$/.test(t)));
+  if (out) await p.screenshot({ path: join(out, `home-${width}.png`), fullPage: true });
+
+  // The terminal lists every project; each link opens the story over the page and Back returns to the same spot.
+  await p.type('.terminal-input', 'projects');
+  await p.keyboard.press('Enter');
+  const slugs = await p.$$eval('.terminal-out a[href^="/projects/"]', (as) => as.map((a) => a.getAttribute('href')));
+  check(`${width}: 11 projects listed`, new Set(slugs).size === 11);
+  for (const slug of slugs) {
+    await p.evaluate((s) => document.querySelector(`.terminal-out a[href="${s}"]`).click(), slug);
+    await p.waitForSelector('.panel[open]');
+    const r = await p.evaluate(() => { const s = document.querySelector('.panel-scroll'); return { sideways: s.scrollWidth > s.clientWidth, results: s.querySelectorAll('.story-results dd').length, demo: s.querySelector('.story-demo').offsetHeight > 200 }; });
+    const path = await at();
+    await p.goBack();
+    await p.waitForFunction(() => !document.querySelector('.panel'));
+    check(`${width}: panel ${slug}`, path === slug && !r.sideways && r.results > 1 && r.demo && (await at()) === '/');
   }
-  const opened = await p.$$eval('.proj-details', (ds) => ds.map((d) => { d.querySelector('summary').click(); return d.open && d.querySelector('p').offsetHeight > 20; }));
-  check(`${width}: all ${opened.length} Details open`, opened.length === 11 && opened.every(Boolean));
-  const pubs = await p.evaluate(() => ({ groups: document.querySelectorAll('.pub-total strong').length, rows: document.querySelectorAll('.pub-items li').length, totals: [...document.querySelectorAll('.pub-total strong')].map((e) => e.textContent), hf: !!document.querySelector('#contact a[href="https://huggingface.co/abishek-aiml"]') }));
-  check(`${width}: 16 published items, 3 rounded totals, Hugging Face in contact (${JSON.stringify(pubs)})`, pubs.rows === 16 && pubs.totals.every((t) => /^[\d,]+0\+$/.test(t)) && pubs.groups === 3 && pubs.hf);
-  check(`${width}: nav order matches page order`, await p.evaluate(() => { const ids = [...document.querySelectorAll('#site-nav a')].map((a) => a.hash.slice(1)); const tops = ids.map((id) => document.getElementById(id)?.offsetTop ?? -1); return tops.every((t, i) => t >= 0 && (i === 0 || t > tops[i - 1])); }));
-  check(`${width}: no "updated" tag`, await p.evaluate(() => !/counts updated/i.test(document.body.innerText)));
-  check(`${width}: Buddy is gone`, await p.evaluate(() => !/buddy/i.test(document.body.innerText)));
+  await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('.fit-proof a').scrollIntoView({ block: 'center' }); });
+  const before = await p.evaluate(() => scrollY);
+  await p.click('.fit-proof a');
+  await p.waitForSelector('.panel[open]');
+  await p.click('.story-next');
+  await p.click('.panel-close');
+  await p.waitForFunction(() => !document.querySelector('.panel'));
+  await new Promise((r) => setTimeout(r, 300));
+  const after = await p.evaluate(() => scrollY);
+  check(`${width}: closing after two projects returns to the same spot (${before} -> ${after})`, Math.abs(before - after) < 3 && (await at()) === '/');
+
+  const titles = new Set([home.title]);
+  for (const slug of slugs) {
+    await p.goto(base + slug, { waitUntil: 'load' });
+    const r = { ...(await facts()), demo: await p.$eval('.story-demo', (d) => d.offsetHeight > 200) };
+    titles.add(r.title);
+    check(`${width}: page ${slug}${good(r) && r.demo ? '' : ' ' + JSON.stringify(r)}`, good(r) && r.demo);
+  }
+  check(`${width}: every page has its own title`, titles.size === 12);
+  await p.goto(`${base}/experience`, { waitUntil: 'load' });
+  check(`${width}: /experience leads to the section`, await p.evaluate(() => location.pathname + location.hash === '/#experience'));
   await p.close();
 }
 await browser.close();

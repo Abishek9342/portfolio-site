@@ -2,42 +2,34 @@ import { useEffect, useState } from 'react';
 import './Nav.css';
 
 const links = [
-  { href: '#top', id: 'top', label: 'Home' },
-  { href: '#experience', id: 'experience', label: 'Experience' },
-  { href: '#projects', id: 'projects', label: 'Projects' },
-  { href: '#publications', id: 'publications', label: 'Publications' },
-  { href: '#skills', id: 'skills', label: 'Skills' },
-  { href: '#contact', id: 'contact', label: 'Contact' },
+  { id: 'top', label: 'Home' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export function Nav() {
-  const [active, setActive] = useState('top');
+/** `start` is the section to mark until scrolling says otherwise. A project's own page has none of its own but Contact. */
+export function Nav({ start }: { start: string }) {
+  const [active, setActive] = useState(start);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.id))
-      .filter((el): el is HTMLElement => el !== null);
-
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
+        for (const { isIntersecting, target } of entries) if (isIntersecting) setActive(target.id || start);
       },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+      { rootMargin: '-45% 0px -50% 0px' },
     );
-
-    sections.forEach((section) => observer.observe(section));
+    document.querySelectorAll('main > *:not(dialog)').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [start]);
 
   return (
     <header className="nav-header">
       <div className="container nav-inner">
-        <a href="#top" className="nav-logo">
+        <a href="/#top" className="nav-logo">
           Abishek<span className="nav-logo-dot">.</span>
         </a>
         <button
@@ -53,8 +45,8 @@ export function Nav() {
         <nav id="site-nav" className={open ? 'nav-links nav-links-open' : 'nav-links'}>
           {links.map((link) => (
             <a
-              href={link.href}
-              key={link.href}
+              href={`/#${link.id}`}
+              key={link.id}
               className={active === link.id ? 'nav-link-active' : undefined}
               onClick={() => setOpen(false)}
             >

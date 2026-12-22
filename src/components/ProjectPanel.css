@@ -1,0 +1,82 @@
+html:has(.panel[open]) {
+  overflow: hidden;
+}
+
+.panel {
+  width: min(1120px, 100vw - 48px);
+  max-width: none;
+  height: calc(100dvh - 48px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-2xl);
+  background: var(--bg);
+  color: inherit;
+  overflow: hidden;
+  transition:
+    opacity 260ms ease,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel::backdrop {
+  background: rgb(28 26 22 / 0.62);
+}
+
+@starting-style {
+  .panel[open] {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.panel-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.panel-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px clamp(20px, 5vw, 56px);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel-close {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #1c1a16;
+  font: 600 14px var(--sans);
+  color: #fff;
+}
+
+.panel-close:hover {
+  background: var(--accent);
+}
+
+.panel .story {
+  padding: 14px 0 48px;
+}
+
+.panel .container {
+  padding: 0 clamp(20px, 5vw, 56px);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    width: 100vw;
+    height: calc(100dvh - 20px);
+    margin: 20px 0 0;
+    border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+  }
+}

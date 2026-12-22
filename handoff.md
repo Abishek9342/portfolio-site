@@ -3,6 +3,30 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-22 (later): "work speaks" version with project panels (LIVE, owner approved: "fully satisfied")
+
+- Owner asked for cozy/rich/premium, saw 3 recolours and said no: keep the terminal colours, show the work instead.
+- Projects comes first, each shown working (`src/components/demos/`): ADA = 3 real FLEURS clips with the saved model
+  output (`src/data/adaClips.json`, `public/demo/ada`); ADA-Translate = translate a sentence, then see what bigger
+  models said (`src/data/translations.json`, both from the public bench datasets); Playroom = its practice build in a
+  phone frame (`public/demo/playroom`, copied from games/playroom `dist-demo`, manifest link removed).
+- The owner rejected the bill-matching tile ("waste of time"): removed.
+- Experience: every project has a working view (`src/components/work/`). Rebuilt with made-up data, never company data
+  or screenshots. truScanner is real: its patterns (`public/demo/truscanner/patterns.json`, from 0.2.12) run in the
+  browser, compared with the Python package on 8 files, 52 findings, no differences. Terminal has `scan <code>` too.
+- Publications: models only. Datasets are ONE row linking to the profile's dataset page (owner: do not list them).
+  PyPI packages show real output; the paper has a gist, its published results and a drawing.
+- Skills: paste a job post, the skills it asks for light up with links to the projects that show them
+  (`src/data/skillProof.ts`, checked against the real codebases; Docker, TensorFlow, ChromaDB, GitHub Actions and Git
+  have no project to link). It also says plainly what is not on the list. New skill = add it to `proof` too.
+- Layout, final form (owner tried multi-page, liked its content but preferred one scroll): one page again, and "How I
+  built it" opens the project's full story in a panel over it (`ProjectPanel.tsx`), with its address in the bar. Opening
+  `/projects/<slug>` directly gives the same story as a full page, for sharing. Story text: `src/data/stories.ts`; it
+  replaced the old "Details". `/projects`, `/experience`, `/publications` redirect to the sections (`public/_redirects`).
+- Checked with `check-live.mjs` (every section, panel and project page at 1440 and 360) and by hand at 390 and 820.
+- Open: live translation of typed text needs a public Hugging Face Space (owner's OK). Resume lacks ADA-Translate.
+  The rejected recolours are still on the look-a/b/c previews.
+
 ## 2026-12-22: ADA-Translate Paalam added, download tracker checked and fixed (LIVE)
 
 - Tracker audit: every stored count matched Hugging Face, Kaggle and pypistats exactly, and the 30-minute job runs.

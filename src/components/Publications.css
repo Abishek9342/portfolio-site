@@ -27,7 +27,7 @@
 
 .pub-mosaic {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -151,18 +151,100 @@
   color: var(--soft);
 }
 
+/* ---- Packages, running ---- */
+
+.pkgs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pkg {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: #1c1a16;
+}
+
+.pkg header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pkg a {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--light);
+}
+
+.pkg a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pkg button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: 500 12.5px var(--sans);
+  color: var(--soft);
+}
+
+.pkg button:hover {
+  color: var(--light);
+}
+
+.pkg p {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.pkg pre {
+  flex: 1;
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 500 13px/1.7 var(--mono);
+  color: var(--light);
+}
+
+.pkg code {
+  font: inherit;
+}
+
+.pkg-prompt {
+  color: #e0966f;
+}
+
+.pkg-rest {
+  visibility: hidden;
+}
+
+.pkg-out {
+  display: block;
+  color: #cfc8ba;
+  opacity: 0;
+}
+
+.pkg-out.is-on {
+  opacity: 1;
+}
+
 /* ---- The paper ---- */
 
 .pub-paper {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: center;
+  padding: 36px;
   background: var(--grad-primary);
   color: #fff;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pub-paper:hover {
-  transform: translateY(-3px);
 }
 
 .pub-paper-kind {
@@ -171,8 +253,8 @@
 }
 
 .pub-paper h3 {
-  padding: 20px 0 22px;
-  font-size: 19px;
+  padding: 14px 0 12px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
   color: #fff;
@@ -187,12 +269,37 @@
   line-height: 1.05;
 }
 
+.pub-paper p {
+  max-width: 54ch;
+  font-size: 15px;
+  color: #fff;
+}
+
+.pub-paper dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin: 20px 0;
+}
+
+.pub-paper dl div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.pub-paper dt {
+  font-size: 13px;
+}
+
+.pub-paper dd {
+  margin: 0;
+  font: 700 24px/1.2 var(--display);
+}
+
 .pub-paper-foot {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 6px 18px;
   font-size: 13px;
 }
 
@@ -201,9 +308,66 @@
   align-items: center;
   gap: 6px;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.scene {
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background: #7d3d1f;
+}
+
+.scene svg {
+  width: 100%;
+}
+
+.boxes {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.boxes.is-on {
+  opacity: 1;
+}
+
+.boxes .risk {
+  stroke: #ffd21e;
+  stroke-width: 5;
+}
+
+.scene ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene button {
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  font: 500 13px/1.35 var(--sans);
+  color: #fff;
+}
+
+.scene button[aria-pressed='true'] {
+  background: #4a2413;
+  font-weight: 600;
 }
 
 @media (max-width: 900px) {
+  .pub-paper,
+  .pkgs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .pub-mosaic .pub-panel {
     grid-column: 1 / -1;
     grid-row: auto;
@@ -238,32 +402,20 @@
   }
 }
 
-/* Kaggle is as tall as Hugging Face: share the spare height between its items. PyPI is full width: items in a row. */
+/* Kaggle is as tall as Hugging Face: share the spare height between its items. */
 @media (min-width: 901px) {
-  .pub-pypi .pub-items {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 28px;
-  }
-
   .pub-kaggle {
     display: flex;
     flex-direction: column;
   }
+}
 
-  .pub-kaggle .pub-items {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+@media (max-width: 480px) {
+  .pub-paper {
+    padding: 28px 20px;
   }
 
-  .pub-kaggle .pub-items li {
-    flex: 1;
-    display: flex;
-    align-items: center;
-  }
-
-  .pub-kaggle .pub-items a {
-    flex: 1;
+  .scene ol {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,74 +1,81 @@
-/* Company on the left (stays in view while its projects scroll), projects on the right. */
-.job {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 32px;
-}
-
+/* Projects of one job on the left; the open one plays on the stage to the right (below its text on phones). */
 .job + .job {
-  margin-top: 40px;
+  margin-top: 72px;
 }
 
-.job-header-inner {
-  position: sticky;
-  top: 88px;
-  padding-top: 22px;
+#experience .section-title {
+  margin-bottom: 10px;
+}
+
+.job-intro {
+  max-width: 62ch;
+  margin-bottom: 40px;
+}
+
+.job-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 18px;
 }
 
 .job-company {
-  font-size: 19px;
+  font-size: 24px;
   line-height: 1.25;
 }
 
 .job-role {
-  display: block;
-  margin-top: 6px;
-  font-size: 13.5px;
-  color: var(--text2);
+  font-size: 15px;
 }
 
 .job-dates {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--accent);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .job-projects {
-  padding: 2px 28px;
+  position: relative;
+  min-height: 480px;
+  padding-right: calc(62% + 32px);
 }
 
 .job-project {
-  padding: 22px 0 14px;
-}
-
-.job-project + .job-project {
   border-top: 1px solid var(--border);
 }
 
-.job-project-title {
-  font-family: var(--sans);
-  font-size: 16px;
-  font-weight: 600;
+.job-project:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.job-project h4 button {
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: 600 16.5px/1.35 var(--sans);
   letter-spacing: -0.01em;
+  color: var(--muted);
+  transition: color 150ms ease;
 }
 
-.job-project-title a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.job-project h4 button:hover,
+.job-project.is-open h4 button {
+  color: var(--text);
 }
 
-.job-project-title a:hover {
-  color: var(--accent);
+.job-project.is-open h4 button {
+  padding-bottom: 6px;
+}
+
+.job-text {
+  padding-bottom: 16px;
 }
 
 .job-project-summary {
-  max-width: 68ch;
-  margin: 6px 0 12px;
-  font-size: 14.5px;
+  margin-bottom: 12px;
+  font-size: 15px;
 }
 
 .job-project-summary strong {
@@ -76,28 +83,40 @@
   font-weight: 600;
 }
 
-.job-project .proj-details {
-  margin-top: 6px;
+.job-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 12px;
 }
 
-@media (max-width: 820px) {
-  .job {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
+.job-stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  align-items: center;
+  width: 62%;
+  height: 480px;
+  padding: 28px;
+  border-radius: var(--r-2xl);
+  background: var(--bg-2);
+}
 
-  .job-header-inner {
-    position: static;
-    padding-top: 0;
-  }
-
-  .job-role,
-  .job-dates {
-    display: inline-block;
-    margin-right: 12px;
-  }
-
+@media (max-width: 900px) {
   .job-projects {
-    padding: 0 20px;
+    min-height: 0;
+    padding-right: 0;
+  }
+
+  .job-stage {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: 22px;
+    padding: 14px;
   }
 }

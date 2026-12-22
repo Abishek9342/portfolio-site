@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { projectUrl } from '../data/stories';
+import { loadPatterns, scan } from '../lib/truscanner';
 import { experience, ownProjects, paper, platforms, profile, skillGroups } from '../data/content';
 
 // A small working shell in the hero: visitors can type commands and get real answers from
@@ -16,13 +18,13 @@ const intro: Entry[] = [
   { kind: 'accent', text: 'building finance automation @ pothys' },
 ];
 
-const sections: Record<string, string> = {
-  home: 'top',
-  experience: 'experience',
-  projects: 'projects',
-  skills: 'skills',
-  publications: 'publications',
-  contact: 'contact',
+const pages: Record<string, string> = {
+  home: '#top',
+  experience: '#experience',
+  projects: '#projects',
+  skills: '#skills',
+  publications: '#publications',
+  contact: '#contact',
 };
 
 const links: Record<string, string> = {
@@ -33,7 +35,7 @@ const links: Record<string, string> = {
   pypi: 'https://pypi.org/project/truscanner',
 };
 
-const COMMANDS = ['help', 'about', 'projects', 'skills', 'papers', 'resume', 'contact', 'open', 'goto', 'clear', 'sudo hire abishek'];
+const COMMANDS = ['help', 'about', 'projects', 'skills', 'papers', 'scan', 'resume', 'contact', 'open', 'goto', 'clear', 'sudo hire abishek'];
 
 function link(href: string, label: string) {
   return (
@@ -59,6 +61,7 @@ function run(raw: string): Entry[] | 'clear' {
         { kind: 'out', text: 'projects    what I have built' },
         { kind: 'out', text: 'skills      my stack' },
         { kind: 'out', text: 'papers      papers, models, datasets' },
+        { kind: 'out', text: 'scan <code> find personal data in it, live' },
         { kind: 'out', text: 'resume      download my resume' },
         { kind: 'out', text: 'contact     ways to reach me' },
         { kind: 'out', text: 'open <github|linkedin|kaggle|huggingface|pypi>' },
@@ -75,7 +78,7 @@ function run(raw: string): Entry[] | 'clear' {
     case 'projects':
       return [...experience, { company: 'My own', dates: 'Oct 2026 – Present', projects: ownProjects }].flatMap((job) => [
         { kind: 'accent' as const, text: `${job.company.toLowerCase()} (${job.dates.toLowerCase()})` },
-        ...job.projects.map((p) => ({ kind: 'out' as const, text: `  · ${p.title}` })),
+        ...job.projects.map((p) => ({ kind: 'out' as const, text: <a className="term-link" href={projectUrl(p.title)}>{p.title}</a> })),
       ]);
     case 'skills':
       return skillGroups.map((g) => ({ kind: 'out' as const, text: `${g.label.toLowerCase().padEnd(14)}${g.items.join(', ')}` }));
@@ -111,11 +114,13 @@ function run(raw: string): Entry[] | 'clear' {
     }
     case 'goto':
     case 'cd': {
-      const id = sections[arg.replace(/^\.?\//, '')];
-      if (!id) return [{ kind: 'error', text: `goto: no section "${arg}"` }];
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      const to = pages[arg.replace(/^\.?\//, '')];
+      if (!to) return [{ kind: 'error', text: `goto: no page "${arg}"` }];
+      window.location.assign(to);
       return [{ kind: 'muted', text: `→ ${arg}` }];
     }
+    case 'scan':
+      return arg ? [] : [{ kind: 'muted', text: 'usage: scan card_number = form.card' }]; // the scan itself: runScan
     case 'clear':
       return 'clear';
     case 'sudo':
@@ -126,6 +131,17 @@ function run(raw: string): Entry[] | 'clear' {
       return [{ kind: 'error', text: 'nice try. (hint: sudo hire abishek)' }];
     default:
       return [{ kind: 'error', text: `command not found: ${cmd}. type "help"` }];
+  }
+}
+
+// The real truScanner patterns (see lib/truscanner.ts), so it has to wait for them to load.
+async function runScan(code: string): Promise<Entry[]> {
+  try {
+    const found = scan(code.slice(0, 2000), await loadPatterns());
+    if (!found.length) return [{ kind: 'out', text: 'truscanner: no personal data found' }];
+    return found.map((f) => ({ kind: 'accent' as const, text: `truscanner: ${f.name} (${f.sensitivity})` }));
+  } catch {
+    return [{ kind: 'error', text: 'scan: the patterns did not load, try again' }];
   }
 }
 
@@ -154,6 +170,7 @@ export function Terminal() {
       return;
     }
     setLines((prev) => [...prev, { kind: 'cmd', text }, ...result]);
+    if (/^\s*scan\s/i.test(text)) void runScan(text.trim().slice(4).trim()).then((out) => setLines((prev) => [...prev, ...out]));
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
@@ -221,7 +238,7 @@ export function Terminal() {
       </div>
       {!used && (
         <div className="terminal-chips">
-          {['help', 'projects', 'papers', 'sudo hire abishek'].map((c) => (
+          {['help', 'projects', 'scan passport_number', 'sudo hire abishek'].map((c) => (
             <button
               type="button"
               key={c}

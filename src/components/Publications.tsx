@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { siHuggingface, siPypi } from 'simple-icons';
 import { paper, platforms, type Platform } from '../data/content';
 import { ArrowUpRightIcon, KaggleIcon } from './Icons';
+import { PackageRun } from './PackageRun';
+import { PaperScene } from './PaperScene';
 import { SectionEyebrow } from './SectionEyebrow';
 import './Publications.css';
 
@@ -57,17 +59,23 @@ function PlatformPanel({ platform, stats }: { platform: Platform; stats?: Stats[
           )}
         </p>
       </header>
-      <ul className="pub-items">
-        {platform.items.map((item) => (
-          <li key={item.title + item.kind}>
-            <a href={item.link} target="_blank" rel="noreferrer">
-              <span className="pub-item-title">{item.title}</span>
-              <span className="pub-item-kind">{item.kind}</span>
-              <span className="pub-item-note">{item.detail}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {platform.id === 'pypi' ? (
+        <div className="pkgs">
+          {platform.items.map((item) => item.run && <PackageRun item={{ ...item, run: item.run }} key={item.title} />)}
+        </div>
+      ) : (
+        <ul className="pub-items">
+          {platform.items.map((item) => (
+            <li key={item.title + item.kind}>
+              <a href={item.link} target="_blank" rel="noreferrer">
+                <span className="pub-item-title">{item.title}</span>
+                <span className="pub-item-kind">{item.kind}</span>
+                <span className="pub-item-note">{item.detail}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }
@@ -77,23 +85,35 @@ export function Publications() {
   return (
     <section id="publications" className="section pub-section">
       <div className="container">
-        <SectionEyebrow num="03" label="Published work" />
+        <SectionEyebrow label="Published work" />
         <h2 className="section-title">Publications</h2>
 
         <div className="pub-mosaic">
-          <a href={paper.link} target="_blank" rel="noreferrer" className="pub-panel pub-paper">
-            <span className="pub-paper-kind">Research paper, IEEE Xplore</span>
-            <h3>
-              <strong>{paper.name}</strong>
-              {paper.title}
-            </h3>
-            <span className="pub-paper-foot">
-              {paper.venue}
-              <span className="pub-paper-link">
-                Read the paper <ArrowUpRightIcon size={12} />
+          <article className="pub-panel pub-paper">
+            <div>
+              <span className="pub-paper-kind">Research paper, IEEE Xplore</span>
+              <h3>
+                <strong>{paper.name}</strong>
+                {paper.title}
+              </h3>
+              <p>{paper.gist}</p>
+              <dl>
+                {paper.results.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <span className="pub-paper-foot">
+                Against YOLOv11. {paper.venue}
+                <a href={paper.link} target="_blank" rel="noreferrer" className="pub-paper-link">
+                  Read the paper <ArrowUpRightIcon size={12} />
+                </a>
               </span>
-            </span>
-          </a>
+            </div>
+            <PaperScene />
+          </article>
           {platforms.map((p) => (
             <PlatformPanel platform={p} stats={stats[p.id]} key={p.id} />
           ))}
