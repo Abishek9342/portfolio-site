@@ -3,6 +3,20 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-22: ADA-Translate Paalam added, download tracker checked and fixed (LIVE)
+
+- Tracker audit: every stored count matched Hugging Face, Kaggle and pypistats exactly, and the 30-minute job runs.
+  One gap: the PyPI package `ada-translate` (live since 18 Dec, 121 downloads) was not counted. Added to
+  `PYPI_PACKAGES` and deployed (`npm run deploy:stats`). Hugging Face and Kaggle find new items by themselves;
+  **PyPI does not: every new package must be added to that list.**
+- New project card ADA-Translate Paalam (numbers from the public model cards). Publications: 2 models and 2 datasets
+  on Hugging Face, `ada-translate` on PyPI. "Now training: one small model" line removed (Paalam is two models).
+  Hero line now says "open Tamil speech and translation models, PyPI tools".
+- Desktop layout: Hugging Face beside Kaggle, PyPI full width below (Kaggle was stretched by the longer list).
+- Checked on a preview with `check-live.mjs` (1440, 360) and screenshots (360, 390, 960, 1440).
+- Open: resume does not have ADA-Translate yet. Left off until the owner OKs: ADA voice (TTS, not released),
+  ADA Lab, Balance Beyond client site.
+
 ## 2026-12-16 (evening): Buddy removed, Publications by platform with live download counts (LIVE, owner approved: this is the main version)
 
 - Buddy removed completely on the owner's request ("answers only prebuilt stuff"): UI, FAQ, /api/buddy, AI binding.

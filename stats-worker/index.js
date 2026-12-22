@@ -4,7 +4,7 @@
 
 const HF_USER = 'abishek-aiml';
 const KAGGLE_USER = 'abishek9324';
-const PYPI_PACKAGES = ['ada-speech', 'truscanner'];
+const PYPI_PACKAGES = ['ada-speech', 'ada-translate', 'truscanner'] /* add every new package here */;
 
 async function getJson(url) {
   const res = await fetch(url, { headers: { 'User-Agent': 'portfolio-stats/1.0', Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });

@@ -1,4 +1,4 @@
-/* The one dark section: the paper across the top, then Kaggle beside Hugging Face and PyPI. Colours are the hero terminal's. */
+/* The one dark section: the paper across the top, then Hugging Face beside Kaggle, then PyPI across. Colours are the hero terminal's. */
 .pub-section {
   --panel: #2a2721;
   --line: #3d3930;
@@ -49,11 +49,10 @@
 .pub-kaggle {
   --brand: #20beff;
   --on-brand: #10222b;
-  grid-column: 2;
-  grid-row: 2 / span 2;
 }
 
 .pub-pypi {
+  grid-column: 1 / -1;
   --brand: #ffd43b;
   --on-brand: #2b5b84;
 }
@@ -239,8 +238,14 @@
   }
 }
 
-/* Kaggle spans two rows: share the spare height between its items. */
+/* Kaggle is as tall as Hugging Face: share the spare height between its items. PyPI is full width: items in a row. */
 @media (min-width: 901px) {
+  .pub-pypi .pub-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+
   .pub-kaggle {
     display: flex;
     flex-direction: column;

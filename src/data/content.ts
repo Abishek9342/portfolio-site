@@ -129,7 +129,7 @@ export const ownProjects: OwnProject[] = [
     summary:
       'A speech-to-text model for Tamil and English that runs on a normal laptop, with no GPU and no internet. On Tamil speakers it had never heard, it makes **less than half the errors of Whisper large-v3**, a model six times its size.',
     description:
-      "Trained and released an **open-source speech-to-text model for Tamil and English** that runs on a normal laptop CPU, with no GPU and no internet. It is Whisper small (244M parameters) fine-tuned on **539 hours of public speech** and compressed to 253 MB. On Tamil speakers it never heard in training it gets **4 to 5% of characters wrong, against 11 to 14% for Whisper large-v3**, a model six times its size, and it transcribes **about 2.5 times faster than real time**. Published on Hugging Face and PyPI under the MIT licence. Now training: one small model that translates both ways between Tamil and English.",
+      "Trained and released an **open-source speech-to-text model for Tamil and English** that runs on a normal laptop CPU, with no GPU and no internet. It is Whisper small (244M parameters) fine-tuned on **539 hours of public speech** and compressed to 253 MB. On Tamil speakers it never heard in training it gets **4 to 5% of characters wrong, against 11 to 14% for Whisper large-v3**, a model six times its size, and it transcribes **about 2.5 times faster than real time**. Published on Hugging Face and PyPI under the MIT licence.",
     link: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m',
     // Kathbath test, speakers not in training (public model card).
     facts: [
@@ -140,6 +140,26 @@ export const ownProjects: OwnProject[] = [
     links: [
       { label: 'Hugging Face', href: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
+    ],
+  },
+  {
+    title: 'ADA-Translate Paalam: Tamil and English Translation',
+    kind: 'Open-source AI model',
+    tags: ['PyTorch', 'IndicTrans2', 'CTranslate2', 'Hugging Face', 'Python'],
+    summary:
+      'Two small models, one for each direction, that translate between Tamil and English on a laptop CPU. In translation-accuracy tests they **match or beat models up to 15 times their size**, and they are built to handle raw speech-to-text output.',
+    description:
+      "Trained and released **two open-source translation models**, Tamil to English and English to Tamil, behind one Python package that picks the direction by itself. Each has 200M parameters, is fine-tuned from AI4Bharat's IndicTrans2 on **233,844 human-translated sentence pairs**, and is compressed to about 220 MB. Half of the training text was shown the way speech-to-text writes it, with no punctuation and numbers as words, so the models cope with spoken input. On the chrF++ accuracy score they are **better than or level with NLLB-200, MADLAD-400 3B and SeamlessM4T v2 on every test**. All test sentences and model outputs are published, so anyone can check the results.",
+    link: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c',
+    // Public model cards; 0.064 s is Tamil to English, 0.128 s English to Tamil.
+    facts: [
+      { value: '200M', label: 'parameters in each model, against up to 3B in the models it was tested with' },
+      { value: '0.13 s', label: 'or less per sentence on average, on a laptop CPU' },
+      { value: '233,844', label: 'human-translated sentence pairs used for training' },
+    ],
+    links: [
+      { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c' },
+      { label: 'PyPI', href: 'https://pypi.org/project/ada-translate' },
     ],
   },
   {
@@ -208,6 +228,18 @@ export const platforms: Platform[] = [
     countLabel: 'downloads, all time',
     items: [
       {
+        title: 'ADA-Translate, Tamil to English',
+        kind: 'Model',
+        detail: 'Paalam release. Handles raw speech-to-text output.',
+        link: HF + 'abishek-aiml/ada-translate-ta-en-200m',
+      },
+      {
+        title: 'ADA-Translate, English to Tamil',
+        kind: 'Model',
+        detail: 'Paalam release. The other direction, same package.',
+        link: HF + 'abishek-aiml/ada-translate-en-ta-200m',
+      },
+      {
         title: 'ADA-STT Tamil v1.0',
         kind: 'Model',
         detail: 'Tamil and English speech-to-text that runs on a laptop CPU.',
@@ -224,6 +256,18 @@ export const platforms: Platform[] = [
         kind: 'Dataset',
         detail: '5,696 clips to test any Tamil speech model the same way.',
         link: HF + 'datasets/abishek-aiml/ada-tamil-asr-bench',
+      },
+      {
+        title: 'ADA Translation Benchmark',
+        kind: 'Dataset',
+        detail: 'Every test sentence and output from six translation models.',
+        link: HF + 'datasets/abishek-aiml/ada-tamil-translate-bench',
+      },
+      {
+        title: 'ADA Translation Training Set',
+        kind: 'Dataset',
+        detail: '233,844 cleaned Tamil and English sentence pairs.',
+        link: HF + 'datasets/abishek-aiml/ada-tamil-translate-train',
       },
     ],
   },
@@ -282,6 +326,12 @@ export const platforms: Platform[] = [
         kind: 'Package',
         detail: 'Runs the ADA speech models in Python.',
         link: 'https://pypi.org/project/ada-speech',
+      },
+      {
+        title: 'ada-translate',
+        kind: 'Package',
+        detail: 'Tamil and English translation in Python, no PyTorch needed.',
+        link: 'https://pypi.org/project/ada-translate',
       },
       {
         title: 'truscanner',
