@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import clips from '../../data/adaClips.json';
+import { adaIsLive } from '../../lib/ada';
+import { YourVoice } from './YourVoice';
 
 // Real recordings from the Google FLEURS test set (CC BY 4.0) with the output ADA gave for them, taken from the
 // public ada-tamil-translate-bench dataset. Nothing here was written by hand. The third clip has a mistake on purpose.
@@ -15,6 +17,7 @@ const ERRORS = [
 
 export function AdaDemo() {
   const [index, setIndex] = useState(0);
+  const [own, setOwn] = useState(adaIsLive); // the visitor's voice instead of a saved clip
   const [state, setState] = useState<'idle' | 'playing' | 'done'>('idle');
   const [progress, setProgress] = useState(0);
   const audio = useRef<HTMLAudioElement>(null);
@@ -41,6 +44,7 @@ export function AdaDemo() {
   function pick(i: number) {
     audio.current?.pause();
     setIndex(i);
+    setOwn(false);
     setState('idle');
     setProgress(0);
   }
@@ -65,12 +69,26 @@ export function AdaDemo() {
     <div className="stage ada-demo">
       <div className="ada-player">
         <div className="ada-clips" role="group" aria-label="Choose a recording">
+          {adaIsLive && (
+            <button
+              type="button"
+              aria-pressed={own}
+              onClick={() => {
+                pick(index);
+                setOwn(true);
+              }}
+            >
+              Your voice
+            </button>
+          )}
           {clips.map((c, i) => (
-            <button type="button" key={c.id} aria-pressed={i === index} onClick={() => pick(i)}>
+            <button type="button" key={c.id} aria-pressed={!own && i === index} onClick={() => pick(i)}>
               {LABELS[i]}
             </button>
           ))}
         </div>
+        {own ? <YourVoice /> : (
+        <>
         <div className="ada-transport">
           <button type="button" className="ada-play" onClick={toggle} aria-label={state === 'playing' ? 'Stop' : 'Play the recording'}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -109,6 +127,8 @@ export function AdaDemo() {
         </dl>
         {state === 'idle' && <p className="ada-hint">Press play. The words appear as the speaker says them.</p>}
         {state === 'done' && NOTES[index] && <p className="ada-hint">{NOTES[index]}</p>}
+        </>
+        )}
       </div>
 
       <figure className="ada-chart">

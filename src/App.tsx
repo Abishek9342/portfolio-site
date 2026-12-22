@@ -5,7 +5,7 @@ import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { ProjectPage } from './components/ProjectPage';
 import { ProjectPanel } from './components/ProjectPanel';
-import { Projects } from './components/Projects';
+import { FunProjects, Projects } from './components/Projects';
 import { Publications } from './components/Publications';
 import { Skills } from './components/Skills';
 import { allProjects } from './data/stories';
@@ -60,6 +60,7 @@ function Home() {
       <Hero />
       <Projects />
       <Experience />
+      <FunProjects />
       <Publications />
       <Skills />
       {project && <ProjectPanel project={project} onClose={() => window.history.back()} />}

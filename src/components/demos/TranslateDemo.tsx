@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import translations from '../../data/translations.json';
+import { adaIsLive, translateLive, wakeAda, type Translated } from '../../lib/ada';
 import { TranslateChart } from './TranslateChart';
 
 // Sentences and every model's output come from the public ada-tamil-translate-bench dataset, unchanged.
@@ -7,13 +8,19 @@ export type Direction = 'ta-en' | 'en-ta';
 const LANG = { 'ta-en': { from: 'ta', to: 'en' }, 'en-ta': { from: 'en', to: 'ta' } } as const;
 
 export function TranslateDemo() {
-  const [direction, setDirection] = useState<Direction>('ta-en');
+  const [direction, setDirection] = useState<Direction>(adaIsLive ? 'en-ta' : 'ta-en'); // typing English needs no Tamil keyboard
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(0); // words of ADA's answer on screen; 0 = not started
+  const [typed, setTyped] = useState<string | null>(adaIsLive ? '' : null); // the visitor's own sentence; null = a saved one
+  const [answer, setAnswer] = useState<Translated>();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const job = useRef<AbortController>(undefined);
+  const live = typed !== null;
   const set = translations[direction];
   const { source, person, outputs } = set[index];
   const [ada, ...others] = outputs;
-  const words = ada.text.split(' ');
+  const words = (live ? (answer?.translation ?? '') : ada.text).split(' ');
   const done = shown >= words.length;
 
   useEffect(() => {
@@ -23,7 +30,34 @@ export function TranslateDemo() {
     return () => clearTimeout(t);
   }, [shown, done, words.length]);
 
+  useEffect(() => () => job.current?.abort(), []);
+
+  function clear(next: string | null) {
+    job.current?.abort();
+    setTyped(next);
+    setAnswer(undefined);
+    setBusy(false);
+    setFailed(false);
+    setShown(0);
+  }
+
+  async function run() {
+    if (!live) return setShown(1);
+    clear(typed);
+    const task = new AbortController();
+    job.current = task;
+    setBusy(true);
+    try {
+      await translateLive(typed, LANG[direction].to, setAnswer, task.signal);
+      setShown(1);
+    } catch {
+      if (!task.signal.aborted) setFailed(true);
+    }
+    if (!task.signal.aborted) setBusy(false);
+  }
+
   function pick(d: Direction, i: number) {
+    clear(live ? '' : null);
     setDirection(d);
     setIndex(i);
     setShown(0);
@@ -40,20 +74,54 @@ export function TranslateDemo() {
             English to Tamil
           </button>
         </div>
-        <p className="tr-source" lang={LANG[direction].from}>
-          {source}
-        </p>
+        {live ? (
+          <textarea
+            className="tr-source tr-typed"
+            lang={LANG[direction].from}
+            value={typed}
+            maxLength={300}
+            rows={2}
+            placeholder={direction === 'ta-en' ? 'உங்கள் வாக்கியத்தை இங்கே எழுதுங்கள்' : 'Type any sentence in English'}
+            aria-label="Your sentence"
+            spellCheck={false}
+            onFocus={wakeAda}
+            onChange={(e) => clear(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing) return;
+              e.preventDefault();
+              if (typed.trim()) void run();
+            }}
+          />
+        ) : (
+          <p className="tr-source" lang={LANG[direction].from}>
+            {source}
+          </p>
+        )}
         <div className="tr-actions">
-          <button type="button" className="tr-go" onClick={() => setShown(1)} disabled={shown > 0}>
-            Translate
+          <button type="button" className="tr-go" onClick={() => void run()} disabled={busy || shown > 0 || typed?.trim() === ''}>
+            {busy ? 'Translating' : 'Translate'}
           </button>
-          <button type="button" className="tr-next" onClick={() => pick(direction, (index + 1) % set.length)}>
-            Next sentence
+          <button
+            type="button"
+            className="tr-next"
+            onClick={() => {
+              const next = live ? index : (index + 1) % set.length;
+              clear(null);
+              setIndex(next);
+            }}
+          >
+            {live ? 'Compare with bigger models' : 'Next sentence'}
           </button>
+          {adaIsLive && !live && (
+            <button type="button" className="tr-next" onClick={() => clear('')}>
+              Type my own
+            </button>
+          )}
         </div>
+        {live && failed && <p className="ada-hint">The model server is busy or waking up. Give it a few seconds and try again.</p>}
         <dl className="ada-output">
           <div className={shown ? 'ada-english on' : 'ada-english'}>
-            <dt>ADA-Translate, 200M</dt>
+            <dt>ADA-Translate, 200M{live && answer ? `, in ${answer.translated} s` : ''}</dt>
             <dd lang={LANG[direction].to}>
               {words.map((w, i) => (
                 <span key={i} className={i < shown ? 'tr-word on' : 'tr-word'}>
@@ -62,7 +130,7 @@ export function TranslateDemo() {
               ))}
             </dd>
           </div>
-          <div className={done ? 'ada-person tr-others on' : 'ada-person tr-others'}>
+          {!live && <div className={done ? 'ada-person tr-others on' : 'ada-person tr-others'}>
             {others.map((o) => (
               <div key={o.name}>
                 <dt>
@@ -75,7 +143,7 @@ export function TranslateDemo() {
               <dt>A human translator</dt>
               <dd lang={LANG[direction].to}>{person}</dd>
             </div>
-          </div>
+          </div>}
         </dl>
       </div>
       <TranslateChart direction={direction} />

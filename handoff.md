@@ -3,6 +3,26 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-22 (night): Playroom to "Projects for fun", live voice demo built (page order LIVE, mic hidden until its server exists)
+
+- Playroom is out of the main projects: one quiet row after Experience, no link to the live app, the game only inside
+  its story panel. Order: two ADA projects, work, for fun.
+- "Your voice" + "type my own sentence": `src/lib/ada.ts`, `demos/YourVoice.tsx`, `TranslateDemo.tsx`. The server is
+  `live-demo/` (Gradio, the published 244M speech model and both translation models, int8 on CPU). Shown only when the
+  build has `VITE_ADA_API` (put it in `.env.production`); without it the saved clips show as before.
+- Measured locally on 2 threads with TTS training running: 7 s of speech in 3 to 4 s, 15 s in 6 s, translation under
+  0.3 s. Same text as the saved outputs. temperature=0 because retries took 32 s. Silence, noise, junk, long: handled.
+- Hosting: free accounts may host 2 Gradio Spaces on ZeroGPU only if older than 30 days (account made 2026-11-27, so
+  from 2026-12-27). Not yet known: whether a CPU-only app is accepted there. Else PRO (9 USD a month) or Cloud Run.
+- Owner saw only "server is busy" in VS Code's built-in browser. The same message covered an undecodable recording, so
+  the mic now captures raw samples (`public/mic-worklet.js`, no MediaRecorder) and each failure has its own message.
+  Retested in Edge and Chromium (Tamil, English, 15 s auto-stop, quick tap, silent mic). Not tested: VS Code's browser,
+  Firefox, a real phone.
+- DECIDED by the owner 2026-12-22: wait for the free Space, create it on or after 2026-12-27 (no PRO). If the free
+  hardware refuses a CPU-only app, go back to the owner with the options. The mic was retested in the page locally: OK.
+- To go live (owner's OK needed, it is a public Space): create it, set VITE_ADA_API, test on a real phone, update the
+  ADA card text ("Listen to a clip" -> try your voice).
+
 ## 2026-12-22 (later): "work speaks" version with project panels (LIVE, owner approved: "fully satisfied")
 
 - Owner asked for cozy/rich/premium, saw 3 recolours and said no: keep the terminal colours, show the work instead.

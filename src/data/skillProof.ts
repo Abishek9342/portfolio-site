@@ -1,4 +1,4 @@
-import { ownProjects, skillGroups } from './content';
+import { funProjects, ownProjects, skillGroups } from './content';
 
 // Which project shows each skill. Checked on 2026-12-22 against each project's code, dependencies or public README.
 // A skill with nothing to point at stays on the wall but gets no project link, so never guess one here.
@@ -10,7 +10,8 @@ const MCP = 'Lead Management MCP Server';
 const LAW = 'truAI: Legal RAG Platform';
 const SCAN = 'truScanner (open source, PyPI)';
 const WARP = 'WarpX: AI Collaborative Workspace';
-const [ADA, TRANSLATE, PLAY] = ownProjects.map((p) => p.title);
+const [ADA, TRANSLATE] = ownProjects.map((p) => p.title);
+const PLAY = funProjects[0].title;
 
 export const proof: Record<string, string[]> = {
   Python: [FIN, REC, BOT, MCP, SCAN, ADA],
@@ -42,7 +43,7 @@ export const proof: Record<string, string[]> = {
   JWT: [FIN],
   'Microsoft Graph': [FIN],
   'SAP OData': [REC],
-  React: [FIN, PLAY, LAW, WARP],
+  React: [FIN, LAW, WARP, PLAY],
   Vite: [FIN, PLAY],
   'Tailwind CSS': [FIN],
   PostgreSQL: [FIN],

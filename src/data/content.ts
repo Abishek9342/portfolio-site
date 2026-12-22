@@ -128,15 +128,17 @@ export const ownProjects: OwnProject[] = [
       { label: 'PyPI', href: 'https://pypi.org/project/ada-translate' },
     ],
   },
+];
+
+// Shown small, after the work. The game itself only appears inside its story.
+export const funProjects: OwnProject[] = [
   {
     id: 'playroom',
     title: 'Playroom: Multiplayer Games App',
     tags: ['React', 'Cloudflare Workers', 'Durable Objects', 'D1', 'WebRTC'],
     summary:
-      'Five games, live rooms with a code, voice chat, and a server that checks every move. **Play a round against the bots.**',
-    link: 'https://playroom.vibezone-games.workers.dev',
+      'Five games, live rooms with a code, voice chat, and a server that checks every move.',
     links: [
-      { label: 'Play it', href: 'https://playroom.vibezone-games.workers.dev' },
       { label: 'Code', href: 'https://github.com/Abishek9342/Playroom' },
     ],
   },

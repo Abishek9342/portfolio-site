@@ -52,6 +52,7 @@ for (const width of [1440, 360]) {
   const pubs = await p.evaluate(() => ({ rows: document.querySelectorAll('.pub-items li').length, packages: document.querySelectorAll('.pkg').length, totals: [...document.querySelectorAll('.pub-total strong')].map((e) => e.textContent) }));
   check(`${width}: published work and 3 rounded totals (${JSON.stringify(pubs)})`, pubs.rows === 7 && pubs.packages === 3 && pubs.totals.length === 3 && pubs.totals.every((t) => /^[\d,]+0\+$/.test(t)));
   if (out) await p.screenshot({ path: join(out, `home-${width}.png`), fullPage: true });
+  check(`${width}: Playroom is only a small row after Experience`, await p.evaluate(() => { const fun = document.querySelector('#fun'); return fun.offsetTop > document.querySelector('#experience').offsetTop && !/playroom/i.test(document.querySelector('#projects').innerText) && !document.querySelector('.phone'); }));
 
   // The terminal lists every project; each link opens the story over the page and Back returns to the same spot.
   await p.type('.terminal-input', 'projects');

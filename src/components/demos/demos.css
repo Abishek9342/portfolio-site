@@ -485,6 +485,67 @@
   font-size: 14.5px;
 }
 
+/* ---- Live: the visitor's voice and sentence ---- */
+.voice-lang {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #171512;
+}
+
+.voice-lang button {
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: var(--s-soft);
+  background: transparent;
+}
+
+.voice-lang button[aria-pressed='true'] {
+  color: var(--s-text);
+  background: var(--s-raise);
+}
+
+.stage .ada-play.is-recording {
+  color: #fff;
+  background: #c4472f;
+}
+
+.ada-play:disabled {
+  opacity: 0.45;
+}
+
+.voice-hint {
+  min-height: 42px;
+  margin: -6px 0 14px;
+}
+
+.voice-output {
+  align-content: start;
+  min-height: 190px;
+  margin-bottom: 14px;
+}
+
+.tr-typed {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: #171512;
+  resize: none;
+  scrollbar-width: none;
+  font-family: var(--sans);
+}
+
+.tr-typed::placeholder {
+  color: #9a9385;
+}
+
+.tr-typed:focus-visible {
+  outline: 2px solid var(--s-accent);
+}
+
 @media (max-width: 860px) {
   .ada-demo {
     grid-template-columns: minmax(0, 1fr);

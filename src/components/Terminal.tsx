@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { projectUrl } from '../data/stories';
 import { loadPatterns, scan } from '../lib/truscanner';
-import { experience, ownProjects, paper, platforms, profile, skillGroups } from '../data/content';
+import { experience, funProjects, ownProjects, paper, platforms, profile, skillGroups } from '../data/content';
 
 // A small working shell in the hero: visitors can type commands and get real answers from
 // the site content. The intro lines are the same ones the static terminal used to show.
@@ -76,7 +76,7 @@ function run(raw: string): Entry[] | 'clear' {
         { kind: 'out', text: 'before: 4 AI SaaS products @ CobuildX.ai.' },
       ];
     case 'projects':
-      return [...experience, { company: 'My own', dates: 'Oct 2026 – Present', projects: ownProjects }].flatMap((job) => [
+      return [{ company: 'My own', dates: 'Oct 2026 – Present', projects: ownProjects }, ...experience, { company: 'For fun', dates: 'side project', projects: funProjects }].flatMap((job) => [
         { kind: 'accent' as const, text: `${job.company.toLowerCase()} (${job.dates.toLowerCase()})` },
         ...job.projects.map((p) => ({ kind: 'out' as const, text: <a className="term-link" href={projectUrl(p.title)}>{p.title}</a> })),
       ]);

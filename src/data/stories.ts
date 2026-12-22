@@ -1,4 +1,4 @@
-import { experience, ownProjects, type OwnProject, type WorkProject } from './content.ts';
+import { experience, funProjects, ownProjects, type OwnProject, type WorkProject } from './content.ts';
 
 // The page behind each project (/projects/<slug>). Every figure comes from the resume, the public model cards or the
 // project's own code. Do not add a number here that is not in one of those.
@@ -53,7 +53,7 @@ const STORIES: Record<string, Story> = {
       'Google sign-in, voice chat over WebRTC, pause, rematch, rankings and an installable app.',
     ],
     results: [
-      { value: '5', label: 'games, live now' },
+      { value: '5', label: 'games' },
       { value: 'Every move', label: 'checked by the server' },
       { value: '₹0', label: "hosting, on Cloudflare's free plan" },
     ],
@@ -182,6 +182,7 @@ export type StoryProject = WorkProject & { story: Story; from: string; own?: Own
 export const allProjects: StoryProject[] = [
   ...ownProjects.map((p) => ({ ...p, story: STORIES[p.title], from: 'My own', own: p })),
   ...experience.flatMap((job) => job.projects.map((p) => ({ ...p, story: STORIES[p.title], from: job.company }))),
+  ...funProjects.map((p) => ({ ...p, story: STORIES[p.title], from: 'For fun', own: p })),
 ];
 
 const byTitle = new Map(allProjects.map((p) => [p.title, p]));

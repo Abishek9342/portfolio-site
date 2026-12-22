@@ -1,4 +1,4 @@
-import { ownProjects } from '../data/content';
+import { funProjects, ownProjects } from '../data/content';
 import { projectUrl } from '../data/stories';
 import { ArrowUpRightIcon } from './Icons';
 import { ProjectDemo } from './ProjectDemo';
@@ -36,6 +36,24 @@ export function Projects() {
               <ProjectDemo title={p.title} />
             </div>
           </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function FunProjects() {
+  return (
+    <section id="fun" className="section fun">
+      <div className="container">
+        <h2>Projects for fun</h2>
+        {funProjects.map((p) => (
+          <div className="fun-row" key={p.id}>
+            <p>
+              <strong>{p.title}.</strong> <RichText text={p.summary} />
+            </p>
+            <a href={projectUrl(p.title)}>How I built it</a>
+          </div>
         ))}
       </div>
     </section>

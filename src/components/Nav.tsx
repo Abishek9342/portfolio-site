@@ -18,7 +18,7 @@ export function Nav({ start }: { start: string }) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const { isIntersecting, target } of entries) if (isIntersecting) setActive(target.id || start);
+        for (const { isIntersecting, target } of entries) if (isIntersecting) setActive(target.id === 'fun' ? 'experience' : target.id || start);
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
