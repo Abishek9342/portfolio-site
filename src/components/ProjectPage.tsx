@@ -56,10 +56,29 @@ export function ProjectPage({ project, inPanel }: { project: StoryProject; inPan
           ))}
         </dl>
 
+        <section className="flow" aria-label="How it works">
+          <h2>How it works</h2>
+          <ol style={{ '--n': story.flow.length } as React.CSSProperties}>
+            {story.flow.map((f) => (
+              <li key={f.step} className={f.check ? 'is-check' : undefined}>
+                <strong>{f.step}</strong>
+                <span>{f.note}</span>
+                {f.check && <em>Check</em>}
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <div className="story-body">
           <section>
             <h2>The problem</h2>
             <p>{story.problem}</p>
+            {story.decision && (
+              <>
+                <h2>The hardest call</h2>
+                <p>{story.decision}</p>
+              </>
+            )}
           </section>
           <section>
             <h2>What I built</h2>

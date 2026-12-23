@@ -4,7 +4,6 @@ import { paper, platforms, type Platform } from '../data/content';
 import { ArrowUpRightIcon, KaggleIcon } from './Icons';
 import { PackageRun } from './PackageRun';
 import { PaperScene } from './PaperScene';
-import { SectionEyebrow } from './SectionEyebrow';
 import './Publications.css';
 
 function PlatformIcon({ id }: { id: Platform['id'] }) {
@@ -76,6 +75,16 @@ function PlatformPanel({ platform, stats }: { platform: Platform; stats?: Stats[
           ))}
         </ul>
       )}
+      {platform.facts && (
+        <dl className="pub-facts">
+          {platform.facts.map((f) => (
+            <div key={f.value}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </article>
   );
 }
@@ -85,8 +94,7 @@ export function Publications() {
   return (
     <section id="publications" className="section pub-section">
       <div className="container">
-        <SectionEyebrow label="Published work" />
-        <h2 className="section-title">Publications</h2>
+        <h2 className="section-title">Research and free tools</h2>
 
         <div className="pub-mosaic">
           <article className="pub-panel pub-paper">

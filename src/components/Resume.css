@@ -1,0 +1,76 @@
+/* The page itself rises out of the bottom edge, large enough to start reading. */
+.resume {
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: center;
+}
+
+.resume-grid > div {
+  padding: clamp(56px, 6vw, 88px) 0;
+}
+
+.resume .section-title {
+  margin-bottom: 0;
+}
+
+.resume p {
+  max-width: 28em;
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.resume-page {
+  display: block;
+  align-self: end;
+  height: clamp(400px, 38vw, 580px);
+  margin-top: 64px;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  transition: margin-top 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.resume-page img {
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) {
+  .resume-page:hover {
+    margin-top: 52px;
+  }
+}
+
+@media (max-width: 860px) {
+  .resume-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .resume-grid > div {
+    padding: 64px 0 0;
+  }
+
+  .resume-page {
+    height: 370px;
+    margin-top: 0;
+  }
+
+  .resume-page:hover {
+    margin-top: 0;
+  }
+}

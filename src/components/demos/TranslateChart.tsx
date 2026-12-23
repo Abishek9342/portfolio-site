@@ -5,7 +5,7 @@ type Point = { name: string; size: number; place: 'below' | 'above' | 'left' | '
 const MODELS: Point[] = [
   { name: 'ADA-Translate', size: 0.2, place: 'above', own: true },
   { name: 'IndicTrans2, its base', size: 0.2, place: 'above' },
-  { name: 'NLLB-200', size: 0.6, place: 'above' },
+  { name: 'NLLB-200', size: 0.6, place: 'below' },
   { name: 'NLLB-200', size: 1.3, place: 'left' },
   { name: 'SeamlessM4T v2', size: 2.3, place: 'end' },
   { name: 'MADLAD-400', size: 3, place: 'top-end' },
@@ -33,7 +33,8 @@ export function TranslateChart({ direction }: { direction: Direction }) {
         <span className="tr-axis-x">Bigger model</span>
         {MODELS.map((m, i) => (
           <div
-            className={`tr-point tr-${m.place}${m.own ? ' tr-own' : ''}`}
+            // English to Tamil: NLLB-200 600M sits just above MADLAD-400, so its name goes on top
+            className={`tr-point tr-${direction === 'en-ta' && m.size === 0.6 ? 'above' : m.place}${m.own ? ' tr-own' : ''}`}
             key={m.name + m.size}
             style={{ left: `${xOf(m.size)}%`, bottom: `${((scores[i] - from) / (to - from)) * 100}%` }}
           >

@@ -9,8 +9,12 @@ export function ProjectPanel({ project, onClose }: { project: StoryProject; onCl
   useEffect(() => {
     document.querySelectorAll('audio').forEach((a) => a.pause()); // a clip playing on the page behind
     const dialog = ref.current;
+    const opener = document.activeElement;
     dialog?.showModal();
-    return () => dialog?.close();
+    return () => {
+      dialog?.close();
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
   }, []);
   return (
     <dialog

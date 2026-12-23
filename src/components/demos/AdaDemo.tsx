@@ -16,10 +16,10 @@ const ERRORS = [
 ];
 
 export function AdaDemo() {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(1);
   const [own, setOwn] = useState(adaIsLive); // the visitor's voice instead of a saved clip
-  const [state, setState] = useState<'idle' | 'playing' | 'done'>('idle');
-  const [progress, setProgress] = useState(0);
+  const [state, setState] = useState<'playing' | 'done'>('done');
+  const [progress, setProgress] = useState(1);
   const audio = useRef<HTMLAudioElement>(null);
   const clip = clips[index];
   const words = clip.tamil.split(' ');
@@ -45,8 +45,7 @@ export function AdaDemo() {
     audio.current?.pause();
     setIndex(i);
     setOwn(false);
-    setState('idle');
-    setProgress(0);
+    finish();
   }
 
   function toggle() {
@@ -57,6 +56,7 @@ export function AdaDemo() {
       finish();
       return;
     }
+    document.querySelectorAll('audio').forEach((a) => a !== el && a.pause());
     el.currentTime = 0;
     setProgress(0);
     setState('playing');
@@ -102,7 +102,7 @@ export function AdaDemo() {
           </div>
           <span className="ada-time">{clip.seconds} s</span>
         </div>
-        <audio ref={audio} key={clip.id} src={`/demo/ada/${clip.id}.mp3`} preload="none" onEnded={finish} onPause={(e) => !e.currentTarget.ended && setState((s) => (s === 'playing' ? 'idle' : s))} />
+        <audio ref={audio} key={clip.id} src={`/demo/ada/${clip.id}.mp3`} preload="none" onEnded={finish} onPause={finish} />
 
         <dl className="ada-output">
           <div>
@@ -125,8 +125,7 @@ export function AdaDemo() {
             <dd>{clip.person}</dd>
           </div>
         </dl>
-        {state === 'idle' && <p className="ada-hint">Press play. The words appear as the speaker says them.</p>}
-        {state === 'done' && NOTES[index] && <p className="ada-hint">{NOTES[index]}</p>}
+        <p className="ada-hint">{state === 'playing' ? 'Playing. The words light up as they are said.' : NOTES[index] || 'Press play to hear it and follow the words.'}</p>
         </>
         )}
       </div>
@@ -147,7 +146,7 @@ export function AdaDemo() {
           </div>
         ))}
         <p className="stage-note">
-          Recordings: Google FLEURS test set. Output saved from the released models, not typed in.
+          Chart: Kathbath test set, speakers not used in training. Recordings: Google FLEURS test set. Output saved from the released models, not typed in.
         </p>
       </figure>
     </div>

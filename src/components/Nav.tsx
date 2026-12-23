@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
+import { profile } from '../data/content';
 import './Nav.css';
 
 const links = [
   { id: 'top', label: 'Home' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'publications', label: 'Publications' },
   { id: 'skills', label: 'Skills' },
+  { id: 'publications', label: 'Publications' },
   { id: 'contact', label: 'Contact' },
 ];
+
+// Sections without a link of their own
+const PART_OF: Record<string, string> = { trust: 'experience', fun: 'experience', resume: 'contact' };
 
 /** `start` is the section to mark until scrolling says otherwise. A project's own page has none of its own but Contact. */
 export function Nav({ start }: { start: string }) {
@@ -18,12 +22,19 @@ export function Nav({ start }: { start: string }) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const { isIntersecting, target } of entries) if (isIntersecting) setActive(target.id === 'fun' ? 'experience' : target.id || start);
+        for (const { isIntersecting, target } of entries) if (isIntersecting) setActive(PART_OF[target.id] ?? (target.id || start));
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    document.querySelectorAll('main > *:not(dialog)').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // The home page builds most of its sections just after the first screen, so watch for them too.
+    const observe = () => document.querySelectorAll('main > *:not(dialog)').forEach((el) => observer.observe(el));
+    const arrivals = new MutationObserver(observe);
+    arrivals.observe(document.querySelector('main')!, { childList: true });
+    observe();
+    return () => {
+      arrivals.disconnect();
+      observer.disconnect();
+    };
   }, [start]);
 
   return (
@@ -53,6 +64,9 @@ export function Nav({ start }: { start: string }) {
               {link.label}
             </a>
           ))}
+          <a className="nav-resume" href={profile.resumeUrl} download>
+            Resume
+          </a>
         </nav>
       </div>
     </header>

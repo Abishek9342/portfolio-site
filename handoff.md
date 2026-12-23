@@ -3,6 +3,66 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-23 (later): the old tagline is back (LIVE 2026-12-23)
+
+- Owner did not like "Messy work in. Finished work out." nor its panel of sorting work, and likes "I build AI systems that ship, not
+  just demos." very much. The rest of the site is "too good": leave it.
+- First screen now: that tagline (larger), the lines that stream in, the terminal beside it (moved up from Contact, same colours), and
+  four shipped projects that open their stories. The terminal types its introduction once; its chips are plain questions.
+- `scenes.ts` and `mess.ts` are gone; entries below about the messy-work scenes are history. Contact has the email on the right.
+- Still true: nothing on the first screen reacts to the cursor passing over it.
+
+## 2026-12-23 (morning): calm first screen, resume section, how-it-works rows (LIVE 2026-12-23)
+
+- Owner liked the night's version except one thing: pieces flying about when the cursor passes. Rule now: nothing on the first
+  screen reacts to the cursor. Knocking apart, pushing and spinning are gone from `mess.ts`; pieces only sort themselves or
+  turn over when a button is pressed. The black button is now Pause / Play all five, and the scenes wait while the cursor is
+  on the work. `check-live.mjs` fails if anything moves for the cursor.
+- Legal scene: pressing a source number marks the line it came from. Drawn buttons have a hover state.
+- New `Resume.tsx` before Contact: the page itself, Read it now, Download PDF. New resume PDF (see the Resume project) and its
+  picture `public/resume-page.webp`: replace both together, and `resumeDate` in `content.ts`.
+- Every project story has a "How it works" row (`flow` in `stories.ts`); filled stops are checks. Same rule as the rest of
+  that file: nothing that is not in the resume, model cards or code.
+- Two fresh reviews (hiring manager, designer). Fixed: the job matcher said "3 of the 3" while hiding skills it did not know
+  (now about 200 known names, and it says so), matched "a great speech" and "lambda expressions", and missed OAuth, EventBridge
+  and others from the resume. truScanner is "offline by default", not "fully offline" (its AI pass can use hosted models).
+  Made-up bill totals are called matched bills, not tax credit. Pressing a risk now changes the code line too.
+- The two ADA stories have "The hardest call" (`decision`, from the model cards). OPEN: the owner could give one real decision and
+  how ~40% and ~60% were measured for the work projects; hiring managers will ask.
+- Loading: the page below the first screen is built one section at a time, and the matcher rules words out before making patterns.
+  Longest freeze on a 6x slowed phone: 1.9 s to 0.6 s.
+- Last look by a fresh visitor, fixed: chart names overlapped for English to Tamil; the matcher now knows computer vision (the
+  YOLO-ASCA paper), "Go" as a language and "unit testing", and says "and 2 more"; terminal `experience`, `help` and `skills`.
+- `vite.config.ts` also writes the canonical links, sitemap and robots.txt.
+- Fonts are served from this site (`public/fonts`, `src/fonts.css`), not from Google: one server fewer to wait for. `public/_headers`
+  caches them for 30 days, so give a changed font file a new name.
+  Structured data, canonical link and a no-JavaScript message in `index.html`. README rewritten.
+- Kaggle card shows three benchmark results (from the datasets' own pages). The translate demo no longer waits as an empty block.
+
+## 2026-12-23: new first screen and work section (LIVE 2026-12-23, except its first screen, which was replaced before going live)
+
+- Owner: the site still feels "mid", make it one of the finest. A first try with a Tamil recording as the hero was
+  rejected: not every recruiter reads Tamil. Rule now: plain English and something to touch on the first screen.
+- Hero "Messy work in. Finished work out.": pieces of messy work fly in and sort into five finished screens (tasks,
+  bills, documents, speech, code). `src/data/scenes.ts` holds the pieces (phones have their own set), `src/lib/mess.ts`
+  moves them (plain 2D canvas). Real buttons lie over the drawn ones for keyboards and screen readers.
+- First-screen text claims fewer Tamil mistakes than Whisper large-v3: true on every Tamil test in the public model card.
+- Phones: the five choices are a swipe row above the work; closed work projects have a plus and "See it work".
+- Job-post matcher fixed: "the rest of the team" counted as REST and Node.js as JavaScript; LLM, NLP, machine learning
+  and vector databases were ignored. Weak matches now lead with what does match.
+- Work: each job opens with its main project and one big number, the others around it. Results are the headlines.
+- New "Four ways to trick my AI" (`Trust.tsx`): four scripted attacks and the rule that stops each. Every rule comes from the
+  stories; do not add one that does not.
+- Order: Tamil models, work, tricks, for fun, skills, research, contact. The terminal moved to Contact, colours as before.
+- Speed: the first screen is drawn before the rest of the page is built. In a 6x slowed phone test, first content came
+  at 1.7 s instead of 5.4 s. `content-visibility` was tried and removed: menu jumps landed in the wrong place.
+- Reload and Back return to the same place (App.tsx). Terminal no longer traps Tab. Focus returns after a story closes.
+- Link preview image `public/og.png` is a picture of the hero: make a new one if the hero changes.
+- Checked on the preview with `check-live.mjs`: all 80 checks pass at 1440 and 360. Also Firefox and Safari's engine (Playwright,
+  desktop and iPhone size), keyboard only, reduced motion, and an axe audit (only the terminal's own colours are slightly
+  low in contrast, kept on purpose). The hidden mic version still works. Not tested: a real phone.
+- OPEN for the owner: OK to commit, push and deploy live.
+
 ## 2026-12-22 (night): Playroom to "Projects for fun", live voice demo built (page order LIVE, mic hidden until its server exists)
 
 - Playroom is out of the main projects: one quiet row after Experience, no link to the live app, the game only inside

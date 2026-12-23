@@ -10,7 +10,7 @@ const CALLS = [
 ];
 
 export function LeadsView() {
-  const { ref, step, replay } = useSteps<HTMLDivElement>(CALLS.length, 950);
+  const { ref, step, replay } = useSteps<HTMLDivElement>(CALLS.length, 450);
   return (
     <div className="win leads" ref={ref}>
       <div>
@@ -25,7 +25,7 @@ export function LeadsView() {
         </ul>
       </div>
       <div className="lead">
-        <h5>{step > 0 ? 'Example Robotics' : 'No lead yet'}</h5>
+        <p className="win-title">{step > 0 ? 'Example Robotics' : 'No lead yet'}</p>
         <dl>
           <div className={step > 1 ? 'is-on' : undefined}>
             <dt>Contacts</dt>
@@ -52,7 +52,7 @@ export function LeadsView() {
 const ANSWER = 'Yes. A person can withdraw consent at any time, and it must be about as easy as giving it was. [1] Put the option where they first agreed. [2]'.split(' ');
 
 export function LegalView() {
-  const { ref, step } = useSteps<HTMLDivElement>(ANSWER.length, 70);
+  const { ref, step } = useSteps<HTMLDivElement>(ANSWER.length, 40);
   const [source, setSource] = useState<string | null>(null);
   return (
     <div className="win chat" ref={ref}>
@@ -110,7 +110,7 @@ export function ScannerView() {
         <textarea value={code} onChange={(e) => setCode(e.target.value)} spellCheck={false} autoCapitalize="off" rows={9} />
       </label>
       <div className="found" aria-live="polite">
-        <h5>{failed ? 'The patterns did not load' : elements ? `${found.length} found` : 'Loading patterns'}</h5>
+        <p className="win-title">{failed ? 'The patterns did not load' : elements ? `${found.length} found` : 'Loading patterns'}</p>
         <ul>
           {found.slice(0, 6).map((f) => (
             <li key={f.line + f.name}>
@@ -132,7 +132,7 @@ export function ScannerView() {
 const THREADS = ['Launch date moved to May', 'Priya owns the pricing page', 'Use the blue logo'];
 
 export function MemoryView() {
-  const { ref, step, replay } = useSteps<HTMLDivElement>(THREADS.length + 1, 850);
+  const { ref, step, replay } = useSteps<HTMLDivElement>(THREADS.length + 1, 550);
   const done = step > THREADS.length;
   return (
     <div className="win memory" ref={ref}>
@@ -147,7 +147,7 @@ export function MemoryView() {
         ))}
       </div>
       <div className="store">
-        <h5>Channel memory</h5>
+        <p className="win-title">Channel memory</p>
         <ul>
           {THREADS.map((t, i) => (
             <li key={t} className={step > i ? 'is-on' : undefined}>

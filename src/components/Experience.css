@@ -1,122 +1,274 @@
-/* Projects of one job on the left; the open one plays on the stage to the right (below its text on phones). */
+/* Wide screens: each job opens with its main project across the page; the others sit around it at different widths. */
 .job + .job {
-  margin-top: 72px;
-}
-
-#experience .section-title {
-  margin-bottom: 10px;
-}
-
-.job-intro {
-  max-width: 62ch;
-  margin-bottom: 40px;
+  margin-top: clamp(64px, 7vw, 100px);
 }
 
 .job-header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 14px;
-  margin-bottom: 18px;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 24px;
 }
 
 .job-company {
-  font-size: 24px;
-  line-height: 1.25;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
 }
 
-.job-role {
-  font-size: 15px;
+.job-header p {
+  font-size: 16px;
 }
 
-.job-dates {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.job-projects {
-  position: relative;
-  min-height: 480px;
-  padding-right: calc(62% + 32px);
-}
-
-.job-project {
-  border-top: 1px solid var(--border);
-}
-
-.job-project:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.job-project h4 button {
-  width: 100%;
-  padding: 16px 0;
-  border: 0;
-  background: none;
-  text-align: left;
-  font: 600 16.5px/1.35 var(--sans);
-  letter-spacing: -0.01em;
-  color: var(--muted);
-  transition: color 150ms ease;
-}
-
-.job-project h4 button:hover,
-.job-project.is-open h4 button {
-  color: var(--text);
-}
-
-.job-project.is-open h4 button {
-  padding-bottom: 6px;
-}
-
-.job-text {
-  padding-bottom: 16px;
-}
-
-.job-project-summary {
-  margin-bottom: 12px;
-  font-size: 15px;
-}
-
-.job-project-summary strong {
-  color: var(--text);
+.job-header strong {
+  margin-right: 12px;
   font-weight: 600;
+  color: var(--text);
 }
 
-.job-link {
-  display: inline-flex;
+.job-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 64px 28px;
+}
+
+.job-spread > section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  grid-column: span 6;
+}
+
+/* First job: main, wide and narrow, then one across. Second job turns it round. */
+.job-spread > :nth-child(1),
+.job:nth-of-type(odd) .job-spread > :nth-child(4),
+.job:nth-of-type(even) .job-spread > :nth-child(2) {
+  grid-column: 1 / -1;
+  display: grid;
   align-items: center;
-  gap: 5px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-top: 12px;
+}
+
+.job:nth-of-type(odd) .job-spread > :nth-child(2),
+.job:nth-of-type(even) .job-spread > :nth-child(3) {
+  grid-column: span 7;
+}
+
+.job:nth-of-type(odd) .job-spread > :nth-child(3),
+.job:nth-of-type(even) .job-spread > :nth-child(4) {
+  grid-column: span 5;
+}
+
+/* The main project: one coloured panel holding both the words and the screen. */
+.job-spread > :nth-child(1) {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: 56px;
+  padding: 56px;
+  border-radius: 32px;
+  background: var(--grad-primary);
+  color: #fff;
+}
+
+.job-spread > :nth-child(1) .job-text {
+  order: -1;
+}
+
+.job-spread > :nth-child(1) .job-stage {
+  padding: 0;
+  background: none;
+}
+
+.job-spread > :nth-child(1) :is(.job-text p, .job-text h4, .job-text h4 span, .job-text strong, .job-figure b) {
+  color: #fff;
+}
+
+.job-spread > :nth-child(1) .proj-tags li {
+  border-color: rgb(255 255 255 / 0.32);
+  background: none;
+  color: #fff;
+}
+
+.job:nth-of-type(even) .job-spread > :nth-child(1) {
+  background: #211f1a;
+}
+
+/* The one across: screen and words side by side, on the opposite side from the main project. */
+.job:nth-of-type(odd) .job-spread > :nth-child(4),
+.job:nth-of-type(even) .job-spread > :nth-child(2) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: 48px;
 }
 
 .job-stage {
-  position: absolute;
-  top: 0;
-  right: 0;
   display: grid;
   align-items: center;
-  width: 62%;
-  height: 480px;
-  padding: 28px;
+  padding: 32px;
   border-radius: var(--r-2xl);
   background: var(--bg-2);
 }
 
-@media (max-width: 900px) {
-  .job-projects {
-    min-height: 0;
-    padding-right: 0;
-  }
+.job-spread > :not(:nth-child(1)) .job-stage {
+  min-height: 420px;
+}
 
-  .job-stage {
-    position: static;
-    width: auto;
-    height: auto;
-    margin-bottom: 22px;
-    padding: 14px;
-  }
+.job:nth-of-type(odd) .job-spread > :nth-child(3) .job-stage {
+  background: #211f1a;
+}
+
+.job:nth-of-type(odd) .job-spread > :nth-child(4) .job-stage,
+.job:nth-of-type(even) .job-spread > :nth-child(3) .job-stage {
+  background: #dfcba9;
+}
+
+.job-text {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.job-text p {
+  max-width: 58ch;
+  font-size: 16px;
+}
+
+.job-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.job-text h4 {
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.job-text h4 span,
+.job-fold h4 span {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 15px/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.job-text .job-figure {
+  max-width: 24ch;
+  margin-bottom: 10px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.job-figure b {
+  display: block;
+  margin-bottom: 8px;
+  font: 700 clamp(68px, 8.4vw, 132px) / 0.95 var(--display);
+  letter-spacing: -0.025em;
+  color: var(--accent);
+}
+
+.job-fold .job-figure {
+  margin-top: 14px;
+}
+
+.job-link {
+  margin-top: 4px;
+  padding: 10px 18px;
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  background: var(--surf);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.job-link:hover {
+  background: #1a1917;
+  color: #fff;
+}
+
+/* ---- Phones ---- */
+
+.job-fold li {
+  border-top: 1px solid var(--border);
+}
+
+.job-fold li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.job-fold h4 button {
+  position: relative;
+  width: 100%;
+  padding: 17px 44px 17px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: 600 18px/1.35 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.job-fold h4 span {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.job-fold h4 em {
+  display: block;
+  margin-top: 5px;
+  font: 600 14px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* plus when closed, minus when open */
+.job-fold h4 button::before,
+.job-fold h4 button::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  right: 6px;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.job-fold li:not(.is-on) h4 button::after {
+  transform: rotate(90deg);
+}
+
+.job-fold .is-on h4 button {
+  padding-bottom: 8px;
+}
+
+.job-fold .job-stage {
+  margin: 20px 0 24px;
+  padding: 14px;
+}
+
+.job-education {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 56px;
+  margin-top: clamp(56px, 6vw, 84px);
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.job-education h3 {
+  font-size: 24px;
+}
+
+.job-education strong {
+  display: block;
+  font: 600 19px/1.4 var(--display);
+  letter-spacing: -0.01em;
+  color: var(--text);
 }

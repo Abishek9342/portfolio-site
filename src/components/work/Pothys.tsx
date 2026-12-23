@@ -33,7 +33,7 @@ export function PlatformView() {
         ))}
       </nav>
       <div className="win-body">
-        <h5>{area}</h5>
+        <p className="win-title">{area}</p>
         <ul className="tasks">
           {AREAS[area].map(([name, often]) => {
             const at = done[name];
@@ -77,7 +77,7 @@ function verdict({ ours, portal }: Bill): [string, boolean] {
 }
 
 export function ReconView() {
-  const { ref, step, replay } = useSteps<HTMLDivElement>(BILLS.length + 1, 800);
+  const { ref, step, replay } = useSteps<HTMLDivElement>(BILLS.length + 1, 380);
   const safe = BILLS.filter((b) => verdict(b)[1]).reduce((t, b) => t + (b.portal?.[1] ?? 0), 0);
   return (
     <div className="win" ref={ref}>
@@ -124,7 +124,7 @@ export function ReconView() {
 }
 
 export function AssistantView() {
-  const { ref, step } = useSteps<HTMLDivElement>(3, 900);
+  const { ref, step } = useSteps<HTMLDivElement>(3, 480);
   const [sent, setSent] = useState<'no' | 'test' | 'armed' | 'yes'>('no');
   return (
     <div className="win chat" ref={ref}>
@@ -159,7 +159,7 @@ export function AssistantView() {
 const AGENT_STEPS = ["Pulled yesterday's pending receipts from the ERP", 'Cleaned the file in a Python sandbox with no internet', 'Built pending-receipts.xlsx, 3 sheets'];
 
 export function AgentView() {
-  const { ref, step, replay } = useSteps<HTMLDivElement>(AGENT_STEPS.length + 1, 850);
+  const { ref, step, replay } = useSteps<HTMLDivElement>(AGENT_STEPS.length + 1, 420);
   const [answer, setAnswer] = useState<'yes' | 'no' | null>(null);
   return (
     <div className="win chat" ref={ref}>

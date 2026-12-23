@@ -8,6 +8,7 @@ export const profile = {
   huggingface: 'https://huggingface.co/abishek-aiml',
   whatsappNumber: '919342764046',
   resumeUrl: '/Abishek-resume.pdf',
+  resumeDate: 'December 2026',
 };
 
 // WhatsApp DM link with a friendly prefilled message (used by Contact).
@@ -15,18 +16,22 @@ const WHATSAPP_PREFILL = "Hi Abishek, I saw your portfolio and I'd like to conne
 export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`;
 
 // Descriptions use **double asterisks** for the key result, rendered bold
-// (see RichText in Experience.tsx).
+// (see RichText.tsx).
 export type WorkProject = {
   title: string;
   tags: string[];
   summary: string; // the one or two lines everyone sees; the full story is in stories.ts
   link?: string;
+  made: string; // finishes the sentence "How I built ..."
+  result?: string; // work projects: the outcome, said plainly
+  figure?: { value: string; label: string }; // a job's main project: its number, set large
 };
 
 // His own projects each have a working demo (components/demos, matched by id) and all their links.
 export type OwnProject = WorkProject & {
   id: 'ada' | 'translate' | 'playroom';
   links: { label: string; href: string }[];
+  facts?: string[]; // how it was made, from the model cards
 };
 
 export type Experience = {
@@ -44,24 +49,33 @@ export const experience: Experience[] = [
     projects: [
       {
         title: 'Finance Operations Platform',
+        made: 'the platform',
+        result: 'The finance team works in it every day',
+        figure: { value: '13', label: 'finance areas in one platform' },
         tags: ['FastAPI', 'React 19', 'PostgreSQL', 'GCP', 'Microsoft Graph'],
         summary:
-          "The company's finance automation platform, built and run end to end: **about 20 reconciliation engines across 13 finance areas, used daily** by the finance team.",
+          "The company's finance automation platform, built and run end to end: **about 20 reconciliation engines**, from bank statements to tax filings.",
       },
       {
         title: 'Reconciliation and Compliance Engines',
+        made: 'the matching engines',
+        result: 'Matches bills with the tax portal in minutes',
         tags: ['Python', 'Pandas', 'SAP OData', 'OCR'],
         summary:
-          'Matches SAP purchases against GSTR-2B **in minutes**, reconciles inter-company ledgers, and validates bank statements and about 10 payment channels.',
+          'Matches SAP purchases with the official GST record (GSTR-2B) **in minutes**, reconciles inter-company ledgers, and validates bank statements and about 10 payment channels.',
       },
       {
         title: 'LLM Finance Assistant and Agents',
+        made: 'the assistant',
+        result: 'Answers questions, acts only when you confirm',
         tags: ['LLM Function Calling', 'Agentic AI', 'FastAPI'],
         summary:
           'Answers finance questions from live data and acts **only after the user confirms**. AI explains, code calculates, and a second model checks the first.',
       },
       {
         title: 'End-to-End Work Automation Agent',
+        made: 'the work agent',
+        result: 'Does office tasks, asks before it sends',
         tags: ['Agentic AI', 'FastAPI', 'Playwright', 'Function Calling'],
         summary:
           'Staff describe a task in plain words and the agent carries it out with **54 tools**, stopping for approval before anything is sent or changed.',
@@ -74,27 +88,36 @@ export const experience: Experience[] = [
     dates: 'Apr 2025 – Jun 2026',
     projects: [
       {
+        title: 'truAI: Legal RAG Platform',
+        made: 'the legal assistant',
+        result: 'Legal answers that show their sources',
+        figure: { value: '~40%', label: 'less manual legal review' },
+        tags: ['FastAPI', 'React', 'LangChain', 'AWS Lambda'],
+        summary:
+          'Legal research answers grounded in citations, with the first words in **under a second**. Binding law is always marked apart from guidance.',
+      },
+      {
         title: 'Lead Management MCP Server',
+        made: 'the sales assistant',
+        result: 'An AI assistant for the sales team',
         tags: ['AWS Lambda', 'MCP', 'Claude', 'EventBridge'],
         summary:
-          'An MCP server on AWS Lambda that gives Claude **8 tools** for B2B sales and **removed the manual steps from outreach**.',
+          'An MCP server on AWS Lambda that gives Claude **8 tools** for B2B sales. It finds the right people, scores the company and sets the reminder, work that **used to be done by hand**.',
         link: 'https://github.com/Abishek9342/lead-management',
       },
       {
-        title: 'truAI: Legal RAG Platform',
-        tags: ['FastAPI', 'React', 'LangChain', 'AWS Lambda'],
-        summary:
-          'Legal research answers grounded in citations, with the first words in under a second. **Cut manual legal review effort by ~40%.**',
-      },
-      {
         title: 'truScanner (open source, PyPI)',
+        made: 'the scanner',
+        result: 'Finds private data in code, on your own machine',
         tags: ['Python', 'AWS Bedrock', 'Ollama'],
         summary:
-          'An open-source command-line tool that finds **300+ patterns of personal and financial data** in code, and runs fully offline.',
+          'An open-source command-line tool that finds **300+ patterns of personal and financial data** in code. It runs offline by default, with an optional AI pass.',
         link: 'https://pypi.org/project/truscanner',
       },
       {
         title: 'WarpX: AI Collaborative Workspace',
+        made: 'the memory',
+        result: 'AI memory at about 60% lower cost',
         tags: ['React', 'FastAPI', 'Supabase'],
         summary:
           'A two-level LLM memory that keeps long-term context while **cutting per-message token cost by ~60%**.',
@@ -103,14 +126,18 @@ export const experience: Experience[] = [
   },
 ];
 
+export const education = { degree: 'B.Tech in Artificial Intelligence and Data Science', school: 'Mepco Schlenk Engineering College', dates: '2021 – 2025' };
+
 export const ownProjects: OwnProject[] = [
   {
     id: 'ada',
     title: 'ADA: Tamil and English Speech Models',
+    made: 'the speech model',
     tags: ['PyTorch', 'Whisper', 'CTranslate2', 'Hugging Face', 'Python'],
     summary:
-      'Speech to text for Tamil and English, on a normal laptop with no GPU and no internet. **Listen to a clip and check it yourself.**',
+      'Turns Tamil and English speech into text on a normal laptop, with no GPU and no internet. **Press play and check it yourself.**',
     link: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m',
+    facts: ['Trained on 539 hours of speech', '253 MB download', '2.5x faster than real time on a laptop CPU'],
     links: [
       { label: 'Hugging Face', href: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
@@ -119,10 +146,12 @@ export const ownProjects: OwnProject[] = [
   {
     id: 'translate',
     title: 'ADA-Translate Paalam: Tamil and English Translation',
+    made: 'the translator',
     tags: ['PyTorch', 'IndicTrans2', 'CTranslate2', 'Hugging Face', 'Python'],
     summary:
-      'Two small models, one for each direction, built for raw speech-to-text output. **Translate a sentence and compare it with models up to 15 times bigger.**',
+      'Translates what people actually say, mistakes and all. **On spoken-style text it scores higher than models up to 15 times bigger. Read the answers side by side.**',
     link: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c',
+    facts: ['Trained on 233,844 sentence pairs', '220 MB for each direction', 'Every test answer published'],
     links: [
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-translate' },
@@ -135,6 +164,7 @@ export const funProjects: OwnProject[] = [
   {
     id: 'playroom',
     title: 'Playroom: Multiplayer Games App',
+    made: 'the games',
     tags: ['React', 'Cloudflare Workers', 'Durable Objects', 'D1', 'WebRTC'],
     summary:
       'Five games, live rooms with a code, voice chat, and a server that checks every move.',
@@ -148,16 +178,16 @@ export const skillGroups: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
   {
     label: 'AI & LLMs',
-    items: ['Anthropic Claude', 'LangChain', 'AWS Bedrock', 'Google Vertex AI', 'RAG', 'LLM Agents', 'Ollama', 'PyTorch', 'TensorFlow', 'Whisper', 'Hugging Face'],
+    items: ['Machine learning', 'NLP', 'Anthropic Claude', 'LangChain', 'AWS Bedrock', 'Google Vertex AI', 'RAG', 'LLM Agents', 'Ollama', 'PyTorch', 'TensorFlow', 'Whisper', 'CTranslate2', 'Hugging Face', 'Vector embeddings'],
   },
-  { label: 'Applied AI & data', items: ['Function calling', 'Fine-tuning', 'Speech to text', 'Translation', 'OCR', 'Pandas', 'Real-time apps'] },
+  { label: 'Applied AI & data', items: ['Function calling', 'Fine-tuning', 'Speech to text', 'Translation', 'Computer vision', 'OCR', 'Pandas', 'Playwright', 'Real-time apps'] },
   {
     label: 'Backend & APIs',
-    items: ['FastAPI', 'Pydantic', 'SQLAlchemy', 'MCP', 'REST', 'JWT', 'Microsoft Graph', 'SAP OData'],
+    items: ['FastAPI', 'Pydantic', 'SQLAlchemy', 'Alembic', 'MCP', 'REST', 'OAuth 2.0', 'JWT', 'Microsoft Graph', 'SAP OData'],
   },
-  { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'] },
+  { label: 'Frontend', items: ['React', 'TypeScript', 'React Query', 'Vite', 'Tailwind CSS'] },
   { label: 'Databases', items: ['PostgreSQL', 'Supabase', 'DynamoDB', 'ChromaDB'] },
-  { label: 'Cloud & DevOps', items: ['GCP', 'AWS Lambda', 'Cloudflare Workers', 'Docker', 'nginx', 'Linux', 'GitHub Actions', 'Git'] },
+  { label: 'Cloud & DevOps', items: ['GCP', 'AWS', 'AWS Lambda', 'API Gateway', 'EventBridge', 'Cloudflare Workers', 'Docker', 'nginx', 'Linux', 'GitHub Actions', 'Git'] },
   { label: 'Testing', items: ['Pytest', 'Locust'] },
 ];
 
@@ -177,6 +207,7 @@ export type Platform = {
   url: string;
   countLabel: string;
   items: PublishedItem[];
+  facts?: { value: string; label: string }[]; // results from the datasets' own pages, also on the resume
 };
 
 export const paper = {
@@ -187,8 +218,8 @@ export const paper = {
   // From the published abstract.
   gist: 'A camera model that spots safety gear on a building site, even when it is small or half hidden, then checks what it sees against the written safety rules.',
   results: [
-    { value: '+5.4%', label: 'precision' },
-    { value: '+12.1%', label: 'recall' },
+    { value: '+5.4%', label: 'precision, so fewer false alarms' },
+    { value: '+12.1%', label: 'recall, so fewer misses' },
     { value: '+12.2%', label: 'speed' },
   ],
 };
@@ -239,6 +270,11 @@ export const platforms: Platform[] = [
     name: 'Kaggle',
     url: profile.kaggle,
     countLabel: 'dataset downloads, all time',
+    facts: [
+      { value: '2,202', label: 'agent runs in my benchmark of how AI agents fail' },
+      { value: '94.4%', label: 'of true pairs found when invoices are typed differently' },
+      { value: '99.2%', label: 'precision when one payment covers many bills' },
+    ],
     items: [
       {
         title: 'Datasets',
@@ -278,7 +314,7 @@ export const platforms: Platform[] = [
       {
         title: 'truscanner',
         kind: 'Package',
-        detail: 'Finds personal data left in code, fully offline.',
+        detail: 'Finds personal data left in code, offline by default.',
         link: 'https://pypi.org/project/truscanner',
         run: { command: 'truscanner scan demo', output: ['Total Findings: 4', 'Line 4: Email Address', 'Line 5: Phone Number', 'Line 6: Date of Birth', 'Line 7: Credit Card Number'] },
       },

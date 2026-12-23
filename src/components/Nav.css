@@ -55,6 +55,19 @@
   background: var(--accent-tint);
 }
 
+.nav-links .nav-resume {
+  margin-left: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--text);
+}
+
+.nav-links .nav-resume:hover {
+  color: #fff;
+  background: var(--accent);
+}
+
 .nav-toggle {
   display: none;
 }
@@ -73,8 +86,10 @@
     cursor: pointer;
   }
 
-  .nav-toggle:hover {
-    background: var(--surf-hover);
+  @media (hover: hover) {
+    .nav-toggle:hover {
+      background: var(--surf-hover);
+    }
   }
 
   .nav-toggle-bars,
@@ -141,6 +156,12 @@
   .nav-links a {
     padding: 11px 12px;
     font-size: 15px;
+  }
+
+  .nav-links .nav-resume {
+    margin: 6px 0 0;
+    padding: 12px;
+    text-align: center;
   }
 }
 

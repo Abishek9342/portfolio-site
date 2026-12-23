@@ -80,3 +80,8 @@ html:has(.panel[open]) {
     border-radius: var(--r-2xl) var(--r-2xl) 0 0;
   }
 }
+
+/* The browser focuses the scrolling area when the panel opens; it is not a control. */
+.panel-scroll:focus {
+  outline: none;
+}

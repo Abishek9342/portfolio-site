@@ -3,7 +3,6 @@ import { projectUrl } from '../data/stories';
 import { ArrowUpRightIcon } from './Icons';
 import { ProjectDemo } from './ProjectDemo';
 import { RichText } from './RichText';
-import { SectionEyebrow } from './SectionEyebrow';
 import './Projects.css';
 
 // Each project is shown working; the words are only a caption for it. The full story opens over the page.
@@ -11,8 +10,11 @@ export function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <SectionEyebrow label="Try them here" />
-        <h2 className="section-title">Projects</h2>
+        <h2 className="section-title">Open models that understand Tamil</h2>
+        <p className="section-lead">
+          More than 80 million people speak Tamil, and big speech models still struggle with it. OpenAI's Whisper large-v3 gets about 1 character in 9
+          wrong when the speaker is new to it. Mine gets about 1 in 21, runs on a normal laptop, and is free for anyone to use.
+        </p>
         {ownProjects.map((p) => (
           <article className={`feature feature-${p.id}`} key={p.id}>
             <div className="feature-text">
@@ -20,9 +22,14 @@ export function Projects() {
               <p>
                 <RichText text={p.summary} />
               </p>
+              <ul className="feature-facts">
+                {p.facts?.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
               <div className="own-links">
                 <a className="own-story" href={projectUrl(p.title)}>
-                  How I built it
+                  How I built {p.made}
                 </a>
                 {p.links.map((l) => (
                   <a href={l.href} target="_blank" rel="noreferrer" key={l.href}>
@@ -52,7 +59,7 @@ export function FunProjects() {
             <p>
               <strong>{p.title}.</strong> <RichText text={p.summary} />
             </p>
-            <a href={projectUrl(p.title)}>How I built it</a>
+            <a href={projectUrl(p.title)}>How I built {p.made}</a>
           </div>
         ))}
       </div>

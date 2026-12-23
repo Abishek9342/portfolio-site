@@ -21,11 +21,18 @@ check('PyPI total includes ada-translate', stats.pypi?.counts['package:ada-trans
 
 const pdf = await fetch(`${base}/Abishek-resume.pdf`);
 check('resume is a PDF', pdf.ok && (pdf.headers.get('content-type') || '').includes('pdf'));
+// What a link preview reads, without running the page.
+const shared = await (await fetch(`${base}/projects/work-agent`)).text();
+check('a shared project link has its own title and text', shared.includes('<meta property="og:title" content="End-to-End Work Automation Agent | Abishek S"') && shared.includes('54 tools'));
+check('sitemap lists every page', ((await (await fetch(`${base}/sitemap.xml`)).text()).match(/<loc>/g) ?? []).length === 12);
 
 for (const f of ['ada/pyramid.mp3', 'ada/smoke.mp3', 'ada/lions.mp3', 'playroom/poster.webp', 'truscanner/patterns.json']) {
   const r = await fetch(`${base}/demo/${f}`);
   check(`demo file ${f}`, r.ok && !(r.headers.get('content-type') || '').includes('html'));
 }
+
+const og = await fetch(`${base}/og.png`);
+check('link preview image', og.ok && (og.headers.get('content-type') || '').includes('image/png'));
 
 const missing = await fetch(`${base}/projects/no-such-page`);
 check('unknown page answers 404', missing.status === 404);
@@ -48,11 +55,29 @@ for (const width of [1440, 360]) {
   await p.waitForSelector('.pub-total strong');
   const home = await facts();
   check(`${width}: home ${good(home) ? '' : JSON.stringify(home)}`, good(home));
-  check(`${width}: menu order matches page order`, await p.evaluate(() => { const tops = [...document.querySelectorAll('#site-nav a')].map((a) => document.getElementById(a.hash.slice(1))?.offsetTop ?? -1); return tops.length === 6 && tops.every((t, i) => t >= 0 && (i === 0 || t > tops[i - 1])); }));
+  check(`${width}: menu order matches page order`, await p.evaluate(() => { const tops = [...document.querySelectorAll('#site-nav a[href*="#"]')].map((a) => document.getElementById(a.hash.slice(1))?.offsetTop ?? -1); return tops.length === 6 && tops.every((t, i) => t >= 0 && (i === 0 || t > tops[i - 1])); }));
   const pubs = await p.evaluate(() => ({ rows: document.querySelectorAll('.pub-items li').length, packages: document.querySelectorAll('.pkg').length, totals: [...document.querySelectorAll('.pub-total strong')].map((e) => e.textContent) }));
   check(`${width}: published work and 3 rounded totals (${JSON.stringify(pubs)})`, pubs.rows === 7 && pubs.packages === 3 && pubs.totals.length === 3 && pubs.totals.every((t) => /^[\d,]+0\+$/.test(t)));
   if (out) await p.screenshot({ path: join(out, `home-${width}.png`), fullPage: true });
   check(`${width}: Playroom is only a small row after Experience`, await p.evaluate(() => { const fun = document.querySelector('#fun'); return fun.offsetTop > document.querySelector('#experience').offsetTop && !/playroom/i.test(document.querySelector('#projects').innerText) && !document.querySelector('.phone'); }));
+
+  // The hero: tagline, name and role, no Tamil; nothing moves for the cursor; a question types its command and is answered.
+  check(`${width}: the first screen says who he is, in English only`, await p.evaluate(() => { const t = document.querySelector('.hero').innerText.replace(/\s+/g, ' '); return /Abishek S/.test(t) && /AI Engineer/.test(t) && /ship, not just demos/.test(t) && !/[\u0B80-\u0BFF]/.test(t); }));
+  await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); });
+  const places = () => p.$$eval('.hero *:not(.hero-sub *)', (es) => es.map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(); }).join('|'));
+  await p.waitForFunction(() => document.querySelector('.terminal-input').placeholder, { timeout: 15000 }); // its introduction is typed
+  const still = await places();
+  for (const [x, y] of [[0.2, 0.3], [0.8, 0.3], [0.8, 0.5], [0.3, 0.6]]) await p.mouse.move(width * x, 700 * y, { steps: 8 });
+  await new Promise((r) => setTimeout(r, 250));
+  check(`${width}: nothing in the first screen moves for the cursor`, still === (await places()));
+  check(`${width}: four shipped projects under the tagline`, (await p.$$('.hero-shipped a[href^="/projects/"]')).length === 4);
+  await p.evaluate(() => [...document.querySelectorAll('.terminal-chip')].find((b) => /private/.test(b.textContent)).click());
+  const answered = await p.waitForFunction(() => /truscanner: Passport Number/.test(document.querySelector('.terminal-body').innerText), { timeout: 8000 }).then(() => true, () => false);
+  check(`${width}: a question in the terminal gets its answer`, answered);
+
+  // Every attack in "Four ways to trick my AI" ends with the rule that stops it.
+  const rules = await p.evaluate(async () => { const out = []; for (const b of document.querySelectorAll('.trust-list button')) { b.click(); await new Promise((r) => setTimeout(r, 60)); out.push(document.querySelector('.trust-rule').innerText); } return out; });
+  check(`${width}: four attacks, four different rules`, rules.length === 4 && new Set(rules).size === 4);
 
   // The terminal lists every project; each link opens the story over the page and Back returns to the same spot.
   await p.type('.terminal-input', 'projects');

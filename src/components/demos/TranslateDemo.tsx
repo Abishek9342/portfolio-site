@@ -32,6 +32,15 @@ export function TranslateDemo() {
 
   useEffect(() => () => job.current?.abort(), []);
 
+  // A saved sentence translates itself when its answer is on screen, so nobody meets an empty box.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (live || !box.current) return;
+    const watch = new IntersectionObserver(([e]) => e.isIntersecting && setShown((n) => n || 1), { threshold: 0.4 });
+    watch.observe(box.current);
+    return () => watch.disconnect();
+  }, [live, direction, index]);
+
   function clear(next: string | null) {
     job.current?.abort();
     setTyped(next);
@@ -42,7 +51,7 @@ export function TranslateDemo() {
   }
 
   async function run() {
-    if (!live) return setShown(1);
+    if (!live) return;
     clear(typed);
     const task = new AbortController();
     job.current = task;
@@ -98,12 +107,14 @@ export function TranslateDemo() {
           </p>
         )}
         <div className="tr-actions">
-          <button type="button" className="tr-go" onClick={() => void run()} disabled={busy || shown > 0 || typed?.trim() === ''}>
-            {busy ? 'Translating' : 'Translate'}
-          </button>
+          {live && (
+            <button type="button" className="tr-go" onClick={() => void run()} disabled={busy || shown > 0 || !typed.trim()}>
+              {busy ? 'Translating' : 'Translate'}
+            </button>
+          )}
           <button
             type="button"
-            className="tr-next"
+            className={live ? 'tr-next' : 'tr-go'}
             onClick={() => {
               const next = live ? index : (index + 1) % set.length;
               clear(null);
@@ -119,8 +130,8 @@ export function TranslateDemo() {
           )}
         </div>
         {live && failed && <p className="ada-hint">The model server is busy or waking up. Give it a few seconds and try again.</p>}
-        <dl className="ada-output">
-          <div className={shown ? 'ada-english on' : 'ada-english'}>
+        <div className="ada-output" ref={box}>
+          <dl className={shown ? 'ada-english on' : 'ada-english'}>
             <dt>ADA-Translate, 200M{live && answer ? `, in ${answer.translated} s` : ''}</dt>
             <dd lang={LANG[direction].to}>
               {words.map((w, i) => (
@@ -129,8 +140,8 @@ export function TranslateDemo() {
                 </span>
               ))}
             </dd>
-          </div>
-          {!live && <div className={done ? 'ada-person tr-others on' : 'ada-person tr-others'}>
+          </dl>
+          {!live && <dl className={done ? 'ada-person tr-others on' : 'ada-person tr-others'}>
             {others.map((o) => (
               <div key={o.name}>
                 <dt>
@@ -143,8 +154,8 @@ export function TranslateDemo() {
               <dt>A human translator</dt>
               <dd lang={LANG[direction].to}>{person}</dd>
             </div>
-          </div>}
-        </dl>
+          </dl>}
+        </div>
       </div>
       <TranslateChart direction={direction} />
     </div>

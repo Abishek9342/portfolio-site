@@ -22,10 +22,14 @@ function pages(): Plugin {
           .replace(/(<meta (?:property|name)="(?:og|twitter):title" content=")[^"]*/g, (_, a) => a + attr(title))
           .replace(/(<meta (?:property|name)="(?:og:|twitter:)?description" content=")[^"]*/g, (_, a) => a + attr(description))
           .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + SITE + path)
+          .replace(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + SITE + path)
         const file = `dist${path}.html`
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, html)
       }
+      const urls = ['/', ...routes.map((r) => r.path)].map((path) => `  <url><loc>${SITE}${path}</loc></url>`)
+      writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+      writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
     },
   }
 }

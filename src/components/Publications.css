@@ -4,25 +4,12 @@
   --line: #3d3930;
   --light: #f4f0e7;
   --soft: #b9b2a4;
-  margin: 24px 0;
   background: #1c1a16;
   color: var(--soft);
 }
 
 .pub-section .section-title {
   color: var(--light);
-}
-
-.pub-section .eyebrow {
-  color: #e0966f;
-}
-
-.pub-section .eyebrow-num {
-  color: var(--soft);
-}
-
-.pub-section .eyebrow-rule {
-  background: var(--line);
 }
 
 .pub-mosaic {
@@ -47,6 +34,8 @@
 }
 
 .pub-kaggle {
+  display: flex;
+  flex-direction: column;
   --brand: #20beff;
   --on-brand: #10222b;
 }
@@ -186,10 +175,11 @@
 }
 
 .pkg button {
-  padding: 6px 0;
+  margin: -8px;
+  padding: 10px 8px;
   border: 0;
   background: none;
-  font: 500 12.5px var(--sans);
+  font: 500 13px var(--sans);
   color: var(--soft);
 }
 
@@ -233,6 +223,37 @@
 
 .pkg-out.is-on {
   opacity: 1;
+}
+
+/* ---- What the datasets showed ---- */
+
+.pub-facts {
+  display: grid;
+  gap: 10px;
+  margin: auto 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.pub-facts div {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.pub-facts dt {
+  order: 1;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.pub-facts dd {
+  margin: 0;
+  font: 700 19px/1.2 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--light);
 }
 
 /* ---- The paper ---- */
@@ -399,14 +420,6 @@
     display: block;
     max-width: 110px;
     margin-left: auto;
-  }
-}
-
-/* Kaggle is as tall as Hugging Face: share the spare height between its items. */
-@media (min-width: 901px) {
-  .pub-kaggle {
-    display: flex;
-    flex-direction: column;
   }
 }
 

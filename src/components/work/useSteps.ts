@@ -9,7 +9,7 @@ export function useSteps<T extends HTMLElement>(total: number, gap = 700) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const watch = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.35 });
+    const watch = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.1 });
     watch.observe(el);
     return () => watch.disconnect();
   }, []);
