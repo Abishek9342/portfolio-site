@@ -22,10 +22,12 @@ async function huggingface() {
   return out;
 }
 
-async function kaggle() {
+async function kaggle(views) {
   const out = {};
   for (const d of await getJson(`https://www.kaggle.com/api/v1/datasets/list?user=${KAGGLE_USER}`)) {
-    out[`dataset:${d.ref.split('/')[1]}`] = d.downloadCount ?? 0;
+    const key = `dataset:${d.ref.split('/')[1]}`;
+    out[key] = d.downloadCount ?? 0;
+    views[key] = d.viewCount ?? 0;
   }
   return out;
 }
@@ -45,9 +47,10 @@ export async function collect(previous) {
   const next = {};
   for (const [name, read] of Object.entries(sources)) {
     try {
-      const counts = await read();
+      const views = {}; // only Kaggle fills this
+      const counts = await read(views);
       if (!Object.keys(counts).length) throw new Error('empty answer');
-      next[name] = { counts, updatedAt: new Date().toISOString() };
+      next[name] = { counts, ...(Object.keys(views).length && { views }), updatedAt: new Date().toISOString() };
     } catch (error) {
       // One site being down must not wipe its numbers: keep the last good ones, with their own date.
       console.error(name, String(error));

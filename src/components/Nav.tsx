@@ -1,46 +1,43 @@
 import { useEffect, useState } from 'react';
-import { profile } from '../data/content';
 import './Nav.css';
 
 const links = [
-  { id: 'top', label: 'Home' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'publications', label: 'Publications' },
-  { id: 'contact', label: 'Contact' },
+  { href: '#top', id: 'top', label: 'Home' },
+  { href: '#experience', id: 'experience', label: 'Experience' },
+  { href: '#projects', id: 'projects', label: 'Projects' },
+  { href: '#publications', id: 'publications', label: 'Publications' },
+  { href: '#skills', id: 'skills', label: 'Skills' },
+  { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
-// Sections without a link of their own
-const PART_OF: Record<string, string> = { trust: 'experience', fun: 'experience', resume: 'contact' };
-
-/** `start` is the section to mark until scrolling says otherwise. A project's own page has none of its own but Contact. */
-export function Nav({ start }: { start: string }) {
-  const [active, setActive] = useState(start);
+export function Nav() {
+  const [active, setActive] = useState('top');
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    const sections = links
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null);
+
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const { isIntersecting, target } of entries) if (isIntersecting) setActive(PART_OF[target.id] ?? (target.id || start));
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
       },
-      { rootMargin: '-45% 0px -50% 0px' },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
     );
-    // The home page builds most of its sections just after the first screen, so watch for them too.
-    const observe = () => document.querySelectorAll('main > *:not(dialog)').forEach((el) => observer.observe(el));
-    const arrivals = new MutationObserver(observe);
-    arrivals.observe(document.querySelector('main')!, { childList: true });
-    observe();
-    return () => {
-      arrivals.disconnect();
-      observer.disconnect();
-    };
-  }, [start]);
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="nav-header">
       <div className="container nav-inner">
-        <a href="/#top" className="nav-logo">
+        <a href="#top" className="nav-logo">
           Abishek<span className="nav-logo-dot">.</span>
         </a>
         <button
@@ -56,17 +53,14 @@ export function Nav({ start }: { start: string }) {
         <nav id="site-nav" className={open ? 'nav-links nav-links-open' : 'nav-links'}>
           {links.map((link) => (
             <a
-              href={`/#${link.id}`}
-              key={link.id}
+              href={link.href}
+              key={link.href}
               className={active === link.id ? 'nav-link-active' : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}
             </a>
           ))}
-          <a className="nav-resume" href={profile.resumeUrl} download>
-            Resume
-          </a>
         </nav>
       </div>
     </header>

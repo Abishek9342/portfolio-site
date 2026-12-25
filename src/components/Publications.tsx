@@ -1,22 +1,30 @@
 import { useEffect, useState } from 'react';
 import { siHuggingface, siPypi } from 'simple-icons';
 import { paper, platforms, type Platform } from '../data/content';
+import kaggleViews from '../data/kaggleViews.json';
 import { ArrowUpRightIcon, KaggleIcon } from './Icons';
-import { PackageRun } from './PackageRun';
-import { PaperScene } from './PaperScene';
+import { SectionEyebrow } from './SectionEyebrow';
+import './Projects.css';
 import './Publications.css';
 
-function PlatformIcon({ id }: { id: Platform['id'] }) {
-  if (id === 'kaggle') return <KaggleIcon size={22} />; // simple-icons only has the wordmark, unreadable this small
+const paths = { huggingface: siHuggingface.path, pypi: siPypi.path };
+
+function Logo({ id }: { id: Platform['id'] }) {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-      <path d={(id === 'pypi' ? siPypi : siHuggingface).path} />
-    </svg>
+    <span className={`pub-logo pub-logo-${id}`}>
+      {id === 'kaggle' ? (
+        <KaggleIcon size={20} /> // simple-icons only has the wordmark, unreadable this small
+      ) : (
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path d={paths[id]} />
+        </svg>
+      )}
+    </span>
   );
 }
 
 // Written every 30 minutes by stats-worker/, served by functions/api/stats.ts.
-type Stats = Partial<Record<Platform['id'], { counts: Record<string, number>; updatedAt: string }>>;
+type Stats = Partial<Record<Platform['id'], { counts: Record<string, number>; views?: Record<string, number>; updatedAt: string }>>;
 
 function useStats(): Stats {
   const [stats, setStats] = useState<Stats>({});
@@ -37,54 +45,47 @@ function rounded(n: number): string {
   return `${(Math.floor(n / step) * step).toLocaleString('en-IN')}+`;
 }
 
-function PlatformPanel({ platform, stats }: { platform: Platform; stats?: Stats[Platform['id']] }) {
-  const total = stats && Object.values(stats.counts).reduce((a, b) => a + b, 0);
+const sum = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
+
+function Total({ value, label }: { value: number; label: string }) {
   return (
-    <article className={`pub-panel pub-${platform.id}`}>
-      <header className="pub-head">
+    <p className="pub-total">
+      <strong>{rounded(value)}</strong>
+      <span>{label}</span>
+    </p>
+  );
+}
+
+function PlatformCard({ platform, stats }: { platform: Platform; stats?: Stats[Platform['id']] }) {
+  const counts = Object.fromEntries(Object.entries(stats?.counts ?? {}).filter(([key]) => key !== platform.notCounted));
+  // The API gives fresh views for datasets only; notebooks and models come from the file (scripts/kaggle-views.mjs).
+  const views = platform.id === 'kaggle' && sum({ ...kaggleViews.views, ...stats?.views });
+  return (
+    <article className={`pub card pub-${platform.id}`}>
+      <header className="pub-side">
         <a href={platform.url} target="_blank" rel="noreferrer" className="pub-brand">
-          <span className="pub-logo">
-            <PlatformIcon id={platform.id} />
-          </span>
+          <Logo id={platform.id} />
           <h3>{platform.name}</h3>
           <ArrowUpRightIcon size={12} />
         </a>
-        <p className="pub-total">
-          {total !== undefined && (
-            <>
-              <strong>{rounded(total)}</strong>
-              <span>{platform.countLabel}</span>
-            </>
-          )}
-        </p>
-      </header>
-      {platform.id === 'pypi' ? (
-        <div className="pkgs">
-          {platform.items.map((item) => item.run && <PackageRun item={{ ...item, run: item.run }} key={item.title} />)}
+        <div className="pub-totals">
+          {views && <Total value={views} label="views on datasets, models and notebooks" />}
+          {stats && <Total value={sum(counts)} label={platform.countLabel} />}
         </div>
-      ) : (
-        <ul className="pub-items">
-          {platform.items.map((item) => (
-            <li key={item.title + item.kind}>
-              <a href={item.link} target="_blank" rel="noreferrer">
-                <span className="pub-item-title">{item.title}</span>
-                <span className="pub-item-kind">{item.kind}</span>
-                <span className="pub-item-note">{item.detail}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      {platform.facts && (
-        <dl className="pub-facts">
-          {platform.facts.map((f) => (
-            <div key={f.value}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      </header>
+      <ul className="pub-items">
+        {platform.items.map((item) => (
+          <li key={item.title + item.kind}>
+            <a href={item.link} target="_blank" rel="noreferrer">
+              <span className="pub-item-title">
+                {item.title}&nbsp;<ArrowUpRightIcon size={11} />
+              </span>
+              <span className="pub-item-kind">{item.kind}</span>
+              <span className="pub-item-note">{item.detail}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }
@@ -92,40 +93,37 @@ function PlatformPanel({ platform, stats }: { platform: Platform; stats?: Stats[
 export function Publications() {
   const stats = useStats();
   return (
-    <section id="publications" className="section pub-section">
+    <section id="publications" className="section">
       <div className="container">
-        <h2 className="section-title">Research and free tools</h2>
+        <SectionEyebrow num="03" label="Published work" />
+        <h2 className="section-title">Publications</h2>
 
-        <div className="pub-mosaic">
-          <article className="pub-panel pub-paper">
-            <div>
-              <span className="pub-paper-kind">Research paper, IEEE Xplore</span>
-              <h3>
-                <strong>{paper.name}</strong>
-                {paper.title}
-              </h3>
-              <p>{paper.gist}</p>
-              <dl>
-                {paper.results.map((r) => (
-                  <div key={r.label}>
-                    <dt>{r.label}</dt>
-                    <dd>{r.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <span className="pub-paper-foot">
-                Against YOLOv11. {paper.venue}
-                <a href={paper.link} target="_blank" rel="noreferrer" className="pub-paper-link">
-                  Read the paper <ArrowUpRightIcon size={12} />
-                </a>
+        <article className="pub card">
+          <header className="pub-side">
+            <div className="pub-brand">
+              <span className="pub-logo pub-logo-ieee" aria-hidden="true">
+                IEEE
               </span>
+              <h3>IEEE Xplore</h3>
             </div>
-            <PaperScene />
-          </article>
-          {platforms.map((p) => (
-            <PlatformPanel platform={p} stats={stats[p.id]} key={p.id} />
-          ))}
-        </div>
+            <p className="pub-venue">{paper.venue}</p>
+          </header>
+          <div className="pub-paper">
+            <span className="own-kind">Research paper</span>
+            <h3 className="own-title">
+              {paper.name}: {paper.title}
+            </h3>
+            <div className="own-links">
+              <a href={paper.link} target="_blank" rel="noreferrer">
+                Read the paper
+                <ArrowUpRightIcon size={11} />
+              </a>
+            </div>
+          </div>
+        </article>
+        {platforms.map((p) => (
+          <PlatformCard platform={p} stats={stats[p.id]} key={p.id} />
+        ))}
       </div>
     </section>
   );

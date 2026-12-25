@@ -8,7 +8,6 @@ export const profile = {
   huggingface: 'https://huggingface.co/abishek-aiml',
   whatsappNumber: '919342764046',
   resumeUrl: '/Abishek-resume.pdf',
-  resumeDate: 'December 2026',
 };
 
 // WhatsApp DM link with a friendly prefilled message (used by Contact).
@@ -16,22 +15,20 @@ const WHATSAPP_PREFILL = "Hi Abishek, I saw your portfolio and I'd like to conne
 export const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`;
 
 // Descriptions use **double asterisks** for the key result, rendered bold
-// (see RichText.tsx).
+// (see RichText in Experience.tsx).
 export type WorkProject = {
   title: string;
   tags: string[];
-  summary: string; // the one or two lines everyone sees; the full story is in stories.ts
+  summary: string; // the one or two lines everyone sees
+  description: string; // the full version, behind "Details"
   link?: string;
-  made: string; // finishes the sentence "How I built ..."
-  result?: string; // work projects: the outcome, said plainly
-  figure?: { value: string; label: string }; // a job's main project: its number, set large
 };
 
-// His own projects each have a working demo (components/demos, matched by id) and all their links.
+// His own projects also show three key facts and all their links.
 export type OwnProject = WorkProject & {
-  id: 'ada' | 'translate' | 'playroom';
+  kind: string;
+  facts: { value: string; label: string }[];
   links: { label: string; href: string }[];
-  facts?: string[]; // how it was made, from the model cards
 };
 
 export type Experience = {
@@ -49,36 +46,43 @@ export const experience: Experience[] = [
     projects: [
       {
         title: 'Finance Operations Platform',
-        made: 'the platform',
-        result: 'The finance team works in it every day',
-        figure: { value: '13', label: 'finance areas in one platform' },
         tags: ['FastAPI', 'React 19', 'PostgreSQL', 'GCP', 'Microsoft Graph'],
         summary:
-          "The company's finance automation platform, built and run end to end: **about 20 reconciliation engines**, from bank statements to tax filings.",
+          "The company's finance automation platform, built and run end to end: **about 20 reconciliation engines across 13 finance areas, used daily** by the finance team.",
+        description:
+          "Built and own the company's finance automation platform: **13 finance areas** with **about 20 reconciliation engines used daily** by the finance team, on **~245 API endpoints** and **about 1,000 automated tests**. Own the architecture, backend, frontend and production on Google Cloud, hardened with role-based access, JWT and Google sign-in, upload checks and rate limits. Statements and vendor notices go out through **Microsoft 365 (Graph API)** with certificate-based authentication and **rate-limited batch delivery**.",
       },
       {
         title: 'Reconciliation and Compliance Engines',
-        made: 'the matching engines',
-        result: 'Matches bills with the tax portal in minutes',
         tags: ['Python', 'Pandas', 'SAP OData', 'OCR'],
         summary:
-          'Matches SAP purchases with the official GST record (GSTR-2B) **in minutes**, reconciles inter-company ledgers, and validates bank statements and about 10 payment channels.',
+          'Matches SAP purchases against GSTR-2B **in minutes**, reconciles inter-company ledgers, and validates bank statements and about 10 payment channels.',
+        description:
+          'Designed the engines behind the platform: a multi-level **GST input tax credit reconciliation** that matches SAP purchases against GSTR-2B **in minutes** and automates vendor compliance notices from the live SAP vendor master; **inter-company matching** across ledgers (n-way, same-sign and cross-ledger) with an audited manual-match screen; and validation of **bank statements and about 10 payment channels**, driven by **declarative configuration instead of per-format code**, with every total checked against its source.',
       },
       {
         title: 'LLM Finance Assistant and Agents',
-        made: 'the assistant',
-        result: 'Answers questions, acts only when you confirm',
         tags: ['LLM Function Calling', 'Agentic AI', 'FastAPI'],
         summary:
           'Answers finance questions from live data and acts **only after the user confirms**. AI explains, code calculates, and a second model checks the first.',
+        description:
+          "Built a conversational **LLM assistant** that answers finance questions from **live reconciliation data through function calling** and prepares actions that **run only after the user confirms them**, with that user's own permissions. The rule across the platform is **AI explains, code calculates**: deterministic code produces every figure, while the model triages daily reconciliation health, explains exceptions and ranks match candidates. Includes a **maker/checker agent**, where a second model verifies the first one's findings against the source data, and an **evaluation suite** for the assistant.",
       },
       {
         title: 'End-to-End Work Automation Agent',
-        made: 'the work agent',
-        result: 'Does office tasks, asks before it sends',
         tags: ['Agentic AI', 'FastAPI', 'Playwright', 'Function Calling'],
         summary:
           'Staff describe a task in plain words and the agent carries it out with **54 tools**, stopping for approval before anything is sent or changed.',
+        description:
+          'Built a multi-user **work automation agent**: staff describe a task in plain words and it carries it out end to end with **54 tools**, running finance-platform modules as the signed-in user, pulling ERP reports through an outbound-only relay, analysing files in a **network-free Python sandbox**, browsing, and running schedules and triggers. Anything that sends or changes data **stops on an approval card that shows the real action**, outside text is fenced off against prompt injection, and a verifier model checks longer jobs. **300+ automated tests.**',
+      },
+      {
+        title: 'CRM Call Summarization',
+        tags: ['PyTorch', 'Whisper', 'CTranslate2', 'ONNX', 'Python'],
+        summary:
+          "Turns the CRM team's phone calls into **short summaries**. Speech to text writes the call down in **Tamil or English**, and a second model makes it readable.",
+        description:
+          'Built the pipeline that turns a recorded CRM call into text, and the text into a **short summary**, so the team can read what was said instead of listening to the call again. Speech to text handles **Tamil and English** on an ordinary CPU, with **no GPU needed**. A second step then adds punctuation, capitals and digits.',
       },
     ],
   },
@@ -88,88 +92,120 @@ export const experience: Experience[] = [
     dates: 'Apr 2025 – Jun 2026',
     projects: [
       {
-        title: 'truAI: Legal RAG Platform',
-        made: 'the legal assistant',
-        result: 'Legal answers that show their sources',
-        figure: { value: '~40%', label: 'less manual legal review' },
-        tags: ['FastAPI', 'React', 'LangChain', 'AWS Lambda'],
-        summary:
-          'Legal research answers grounded in citations, with the first words in **under a second**. Binding law is always marked apart from guidance.',
-      },
-      {
         title: 'Lead Management MCP Server',
-        made: 'the sales assistant',
-        result: 'An AI assistant for the sales team',
         tags: ['AWS Lambda', 'MCP', 'Claude', 'EventBridge'],
         summary:
-          'An MCP server on AWS Lambda that gives Claude **8 tools** for B2B sales. It finds the right people, scores the company and sets the reminder, work that **used to be done by hand**.',
+          'An MCP server on AWS Lambda that gives Claude **8 tools** for B2B sales and **removed the manual steps from outreach**.',
+        description:
+          'Built a **Model Context Protocol server on AWS Lambda** exposing **8 tools to Claude** for B2B sales automation: lead management, CRM filtering, ideal-customer-profile scoring (0 to 100) and contact enrichment through Apify with a Hunter.io fallback. Added a scheduled EventBridge worker for Slack reminders that **removed the manual steps from sales outreach**.',
         link: 'https://github.com/Abishek9342/lead-management',
       },
       {
+        title: 'truAI: Legal RAG Platform',
+        tags: ['FastAPI', 'React', 'LangChain', 'AWS Lambda'],
+        summary:
+          'Legal research answers grounded in citations, with the first words in under a second. **Cut manual legal review effort by ~40%.**',
+        description:
+          'Delivered a **DPDPA-compliant legal research platform** that streams answers with **sub-second first-token latency**, grounded in citations that separate binding statutes from non-binding guidance. Included an automated GitHub scanner for 300+ PII and cookie-compliance patterns, **reducing manual legal review effort by ~40%**.',
+      },
+      {
         title: 'truScanner (open source, PyPI)',
-        made: 'the scanner',
-        result: 'Finds private data in code, on your own machine',
         tags: ['Python', 'AWS Bedrock', 'Ollama'],
         summary:
-          'An open-source command-line tool that finds **300+ patterns of personal and financial data** in code. It runs offline by default, with an optional AI pass.',
+          'An open-source command-line tool that finds **300+ patterns of personal and financial data** in code, and runs fully offline.',
+        description:
+          'Built and **published an open-source CLI on PyPI** (v0.2.10) that scans codebases for **300+ patterns of personal and financial data**, such as social security numbers, card numbers and API keys, with a three-tier LLM fallback (AWS Bedrock, Ollama, local quantised models) so it **runs fully offline**.',
         link: 'https://pypi.org/project/truscanner',
       },
       {
         title: 'WarpX: AI Collaborative Workspace',
-        made: 'the memory',
-        result: 'AI memory at about 60% lower cost',
         tags: ['React', 'FastAPI', 'Supabase'],
         summary:
           'A two-level LLM memory that keeps long-term context while **cutting per-message token cost by ~60%**.',
+        description:
+          'Designed a **two-level LLM memory architecture** that summarises each thread into a channel-wide context store, so the assistant keeps long-term context while **cutting per-message token cost by ~60%** through summary caching.',
       },
     ],
   },
 ];
 
-export const education = { degree: 'B.Tech in Artificial Intelligence and Data Science', school: 'Mepco Schlenk Engineering College', dates: '2021 – 2025' };
-
 export const ownProjects: OwnProject[] = [
   {
-    id: 'ada',
     title: 'ADA: Tamil and English Speech Models',
-    made: 'the speech model',
+    kind: 'Open-source AI model',
     tags: ['PyTorch', 'Whisper', 'CTranslate2', 'Hugging Face', 'Python'],
     summary:
-      'Turns Tamil and English speech into text on a normal laptop, with no GPU and no internet. **Press play and check it yourself.**',
-    link: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m',
-    facts: ['Trained on 539 hours of speech', '253 MB download', '2.5x faster than real time on a laptop CPU'],
+      'A speech-to-text model for Tamil and English that runs on a normal laptop, with no GPU and no internet. On Tamil speakers it had never heard, it makes **less than half the errors of Whisper large-v3**, a model six times its size.',
+    description:
+      "Trained and released an **open-source speech-to-text model for Tamil and English** that runs on a normal laptop CPU, with no GPU and no internet. It is Whisper small (244M parameters) fine-tuned on **539 hours of public speech** and compressed to 253 MB. On Tamil speakers it never heard in training it gets **4 to 5% of characters wrong, against 11 to 14% for Whisper large-v3**, a model six times its size, and it transcribes **about 2.5 times faster than real time**. Published on Hugging Face and PyPI under the MIT licence.",
+    link: 'https://huggingface.co/collections/abishek-aiml/ada-speech-to-text-6b2e0654e5e4258bf13d70b4',
+    // Kathbath test, speakers not in training (public model card).
+    facts: [
+      { value: '4.67%', label: 'of characters wrong on unseen Tamil speakers (Whisper large-v3: 11.33%)' },
+      { value: '2.5x', label: 'faster than real time on a laptop CPU' },
+      { value: '539 h', label: 'of public speech used for training' },
+    ],
     links: [
-      { label: 'Hugging Face', href: 'https://huggingface.co/abishek-aiml/ada-stt-tamil-244m' },
+      { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-speech-to-text-6b2e0654e5e4258bf13d70b4' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
     ],
   },
   {
-    id: 'translate',
+    title: 'ADA Text Fixer: Readable Tamil and English',
+    kind: 'Open-source AI model',
+    tags: ['PyTorch', 'MuRIL', 'ONNX', 'Hugging Face', 'Python'],
+    summary:
+      'Turns the long unpunctuated line that speech-to-text gives into readable text: punctuation, capitals and digits. It **scores higher than the best open model I tested in each language**, at about a tenth of the size.',
+    description:
+      "Trained and released an **open-source model that makes speech-to-text output readable** in Tamil and English, on an ordinary CPU with no GPU. It is a small tagger built on Google's MuRIL, cut to 9 layers: for each word it picks the mark that follows and, in English, the capitals, so it **cannot add or drop a word**. Number words become digits by rules. A 20-word line takes about 0.02 seconds. On English news text alone it is level with the other model. The benchmark, with every test line and output, and **1.24 million training lines** are published with it.",
+    link: 'https://huggingface.co/collections/abishek-aiml/ada-text-fixer-6b2dff6d974774185ca5c076',
+    // Public model card: mean F1 of sentence ends, commas and question marks.
+    facts: [
+      { value: '86.4', label: 'punctuation score (F1) in Tamil, against 78.3 for the best open model I tested' },
+      { value: '82.8', label: 'punctuation score (F1) in English, against 81.2' },
+      { value: '107 MB', label: 'to download, and it runs offline' },
+    ],
+    links: [
+      { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-text-fixer-6b2dff6d974774185ca5c076' },
+      { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
+    ],
+  },
+  {
     title: 'ADA-Translate Paalam: Tamil and English Translation',
-    made: 'the translator',
+    kind: 'Open-source AI model',
     tags: ['PyTorch', 'IndicTrans2', 'CTranslate2', 'Hugging Face', 'Python'],
     summary:
-      'Translates what people actually say, mistakes and all. **On spoken-style text it scores higher than models up to 15 times bigger. Read the answers side by side.**',
+      'Two small models, one for each direction, that translate between Tamil and English on a laptop CPU. In translation-accuracy tests they **match or beat models up to 15 times their size**, and they are built to handle raw speech-to-text output.',
+    description:
+      "Trained and released **two open-source translation models**, Tamil to English and English to Tamil, behind one Python package that picks the direction by itself. Each has 200M parameters, is fine-tuned from AI4Bharat's IndicTrans2 on **233,844 human-translated sentence pairs**, and is compressed to about 220 MB. Half of the training text was shown the way speech-to-text writes it, with no punctuation and numbers as words, so the models cope with spoken input. On the chrF++ accuracy score they are **better than or level with NLLB-200, MADLAD-400 3B and SeamlessM4T v2 on every test**. All test sentences and model outputs are published, so anyone can check the results.",
     link: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c',
-    facts: ['Trained on 233,844 sentence pairs', '220 MB for each direction', 'Every test answer published'],
+    // Public model cards; 0.064 s is Tamil to English, 0.128 s English to Tamil.
+    facts: [
+      { value: '200M', label: 'parameters in each model, against up to 3B in the models it was tested with' },
+      { value: '0.13 s', label: 'or less per sentence on average, on a laptop CPU' },
+      { value: '233,844', label: 'human-translated sentence pairs used for training' },
+    ],
     links: [
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-translate' },
     ],
   },
-];
-
-// Shown small, after the work. The game itself only appears inside its story.
-export const funProjects: OwnProject[] = [
   {
-    id: 'playroom',
     title: 'Playroom: Multiplayer Games App',
-    made: 'the games',
+    kind: 'Live web app',
     tags: ['React', 'Cloudflare Workers', 'Durable Objects', 'D1', 'WebRTC'],
     summary:
-      'Five games, live rooms with a code, voice chat, and a server that checks every move.',
+      'A phone-first games app where friends join a live room with a code and talk while they play. **The server is the referee**: it checks every move.',
+    description:
+      "Built and shipped a **mobile-first multiplayer games app** with five games: Word Chain, XO, Patches, 5 Cards and Imposter. Friends join a live room with a 6-letter code, and **the server is the referee**: every move is checked by one rules engine running in a **Cloudflare Durable Object per room**, the same engine that powers practice games against bots. Includes accounts with Google sign-in, **voice chat over WebRTC**, pause and rematch, rankings and an installable PWA, all on Cloudflare's **free plan**.",
+    link: 'https://playroom.vibezone-games.workers.dev',
+    facts: [
+      { value: '5', label: 'games, with friends or against bots' },
+      { value: '6', label: 'letters to join a live room' },
+      { value: 'Free', label: 'plan on Cloudflare runs all of it' },
+    ],
     links: [
-      { label: 'Code', href: 'https://github.com/Abishek9342/Playroom' },
+      { label: 'Play it', href: 'https://playroom.vibezone-games.workers.dev' },
     ],
   },
 ];
@@ -178,53 +214,40 @@ export const skillGroups: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL'] },
   {
     label: 'AI & LLMs',
-    items: ['Machine learning', 'NLP', 'Anthropic Claude', 'LangChain', 'AWS Bedrock', 'Google Vertex AI', 'RAG', 'LLM Agents', 'Ollama', 'PyTorch', 'TensorFlow', 'Whisper', 'CTranslate2', 'Hugging Face', 'Vector embeddings'],
+    items: ['Anthropic Claude', 'LangChain', 'AWS Bedrock', 'Google Vertex AI', 'RAG', 'LLM Agents', 'Ollama', 'PyTorch', 'TensorFlow', 'Whisper', 'Hugging Face'],
   },
-  { label: 'Applied AI & data', items: ['Function calling', 'Fine-tuning', 'Speech to text', 'Translation', 'Computer vision', 'OCR', 'Pandas', 'Playwright', 'Real-time apps'] },
   {
     label: 'Backend & APIs',
-    items: ['FastAPI', 'Pydantic', 'SQLAlchemy', 'Alembic', 'MCP', 'REST', 'OAuth 2.0', 'JWT', 'Microsoft Graph', 'SAP OData'],
+    items: ['FastAPI', 'Pydantic', 'SQLAlchemy', 'MCP', 'REST', 'JWT', 'Microsoft Graph', 'SAP OData'],
   },
-  { label: 'Frontend', items: ['React', 'TypeScript', 'React Query', 'Vite', 'Tailwind CSS'] },
+  { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'] },
   { label: 'Databases', items: ['PostgreSQL', 'Supabase', 'DynamoDB', 'ChromaDB'] },
-  { label: 'Cloud & DevOps', items: ['GCP', 'AWS', 'AWS Lambda', 'API Gateway', 'EventBridge', 'Cloudflare Workers', 'Docker', 'nginx', 'Linux', 'GitHub Actions', 'Git'] },
+  { label: 'Cloud & DevOps', items: ['GCP', 'AWS Lambda', 'Cloudflare Workers', 'Docker', 'nginx', 'Linux', 'GitHub Actions', 'Git'] },
   { label: 'Testing', items: ['Pytest', 'Locust'] },
 ];
 
 // Everything published, grouped by where it lives. The page shows one rounded download total per platform
 // (owner's choice: no counts on individual items); stats-worker/ keeps the totals fresh.
-// Datasets are never listed one by one (owner, 2026-12-22): one row links to the profile's own dataset page.
-export type PublishedItem = {
-  title: string;
-  kind: string;
-  detail: string;
-  link: string;
-  run?: { command: string; output: string[] }; // packages: what they really printed
-};
+export type PublishedItem = { title: string; kind: string; detail: string; link: string };
 export type Platform = {
   id: 'huggingface' | 'kaggle' | 'pypi';
   name: string;
   url: string;
   countLabel: string;
+  notCounted?: string; // a key in the counts that is not on this list, so its downloads must not be in the total
   items: PublishedItem[];
-  facts?: { value: string; label: string }[]; // results from the datasets' own pages, also on the resume
 };
 
 export const paper = {
   name: 'YOLO-ASCA',
   title: 'A Rule-Based Framework for Identifying Safety Risks in Construction Management',
-  venue: 'WiSPNET 2025, Chennai',
+  venue: 'WiSPNET 2025, SSN College of Engineering, Chennai',
   link: 'https://ieeexplore.ieee.org/document/11005349/',
-  // From the published abstract.
-  gist: 'A camera model that spots safety gear on a building site, even when it is small or half hidden, then checks what it sees against the written safety rules.',
-  results: [
-    { value: '+5.4%', label: 'precision, so fewer false alarms' },
-    { value: '+12.1%', label: 'recall, so fewer misses' },
-    { value: '+12.2%', label: 'speed' },
-  ],
 };
 
-const HF = 'https://huggingface.co/abishek-aiml/';
+// One line per launch: a Hugging Face collection holds the models and datasets of one launch, so the list stays short.
+const COLLECTION = 'https://huggingface.co/collections/abishek-aiml/';
+const KAGGLE_DATASET = 'https://www.kaggle.com/datasets/abishek9324/';
 
 export const platforms: Platform[] = [
   {
@@ -234,59 +257,22 @@ export const platforms: Platform[] = [
     countLabel: 'downloads, all time',
     items: [
       {
-        title: 'ADA-Translate, Tamil to English',
-        kind: 'Model',
-        detail: 'Paalam release. Handles raw speech-to-text output.',
-        link: HF + 'ada-translate-ta-en-200m',
+        title: 'ADA Text Fixer',
+        kind: 'Collection',
+        detail: 'Punctuation, capitals and digits. 1 model, 2 datasets.',
+        link: COLLECTION + 'ada-text-fixer-6b2dff6d974774185ca5c076',
       },
       {
-        title: 'ADA-Translate, English to Tamil',
-        kind: 'Model',
-        detail: 'Paalam release. The other direction, same package.',
-        link: HF + 'ada-translate-en-ta-200m',
+        title: 'ADA-Translate Paalam',
+        kind: 'Collection',
+        detail: 'Tamil and English, both ways. 2 models, 2 datasets.',
+        link: COLLECTION + 'ada-translate-paalam-6b25066e630f7725a80e952c',
       },
       {
-        title: 'ADA-STT Tamil v1.0',
-        kind: 'Model',
-        detail: 'Tamil and English speech-to-text that runs on a laptop CPU.',
-        link: HF + 'ada-stt-tamil-244m',
-      },
-      {
-        title: 'ADA-STT Tamil v0.1',
-        kind: 'Model',
-        detail: 'Tamil only. 78 MB and about 3 times faster.',
-        link: HF + 'ada-stt-tamil-74m',
-      },
-      {
-        title: 'Datasets',
-        kind: 'See all',
-        detail: 'Tamil speech and translation, for testing and training.',
-        link: HF + 'datasets',
-      },
-    ],
-  },
-  {
-    id: 'kaggle',
-    name: 'Kaggle',
-    url: profile.kaggle,
-    countLabel: 'dataset downloads, all time',
-    facts: [
-      { value: '2,202', label: 'agent runs in my benchmark of how AI agents fail' },
-      { value: '94.4%', label: 'of true pairs found when invoices are typed differently' },
-      { value: '99.2%', label: 'precision when one payment covers many bills' },
-    ],
-    items: [
-      {
-        title: 'Datasets',
-        kind: 'See all',
-        detail: 'AI agent failures, invoice and payment matching, student placement and Tamil speech.',
-        link: profile.kaggle + '/datasets',
-      },
-      {
-        title: 'ADA-STT Tamil',
-        kind: 'Model',
-        detail: 'v0.1 of the speech model, ready to attach to a notebook.',
-        link: 'https://www.kaggle.com/models/abishek9324/ada-stt-tamil',
+        title: 'ADA Speech-to-Text',
+        kind: 'Collection',
+        detail: 'Tamil and English speech. 2 models, 1 dataset.',
+        link: COLLECTION + 'ada-speech-to-text-6b2e0654e5e4258bf13d70b4',
       },
     ],
   },
@@ -295,28 +281,57 @@ export const platforms: Platform[] = [
     name: 'PyPI',
     url: 'https://pypi.org/project/ada-speech',
     countLabel: 'downloads, last 180 days',
-    // Output from real runs of the published packages on 2026-12-22 (truscanner's report is shortened to its findings).
+    notCounted: 'package:truscanner', // shown under Experience only
     items: [
       {
-        title: 'ada-speech',
+        title: 'ADA Text Fixer',
         kind: 'Package',
-        detail: 'Speech to text, from a file.',
+        detail: 'pip install "ada-speech[fix]"',
         link: 'https://pypi.org/project/ada-speech',
-        run: { command: 'ada-stt pyramid.mp3 --model abishek-aiml/ada-stt-tamil-244m', output: ['கீசாவில் உள்ள பெரிய பிரமிடு இன்றும் நிலைத்திருக்கும் ஏழு அதிசயங்களில் ஒன்றாகும்'] },
       },
       {
-        title: 'ada-translate',
+        title: 'ADA-Translate Paalam',
         kind: 'Package',
-        detail: 'Tamil and English translation, no PyTorch needed.',
+        detail: 'pip install ada-translate',
         link: 'https://pypi.org/project/ada-translate',
-        run: { command: 'ada-translate "my train is late by twenty minutes"', output: ['என் ரயில் இருபது நிமிடங்கள் தாமதமாகிவிட்டது'] },
       },
       {
-        title: 'truscanner',
+        title: 'ADA Speech-to-Text',
         kind: 'Package',
-        detail: 'Finds personal data left in code, offline by default.',
-        link: 'https://pypi.org/project/truscanner',
-        run: { command: 'truscanner scan demo', output: ['Total Findings: 4', 'Line 4: Email Address', 'Line 5: Phone Number', 'Line 6: Date of Birth', 'Line 7: Credit Card Number'] },
+        detail: 'pip install ada-speech',
+        link: 'https://pypi.org/project/ada-speech',
+      },
+    ],
+  },
+  {
+    id: 'kaggle',
+    name: 'Kaggle',
+    url: profile.kaggle,
+    countLabel: 'dataset downloads, all time',
+    items: [
+      {
+        title: 'Agent Failure Atlas 2026',
+        kind: 'Dataset',
+        detail: '2,202 AI-agent runs labelled with 30 kinds of failure.',
+        link: KAGGLE_DATASET + 'agent-failure-atlas-2026',
+      },
+      {
+        title: 'Fuzzy Invoice Reconciliation',
+        kind: 'Dataset',
+        detail: 'Its solver recovers 94.4% of true matching pairs.',
+        link: KAGGLE_DATASET + 'fuzzy-invoice-reconciliation',
+      },
+      {
+        title: 'Student Performance & Placement Prediction',
+        kind: 'Dataset',
+        detail: '1,500 students, with CGPA and placement to predict.',
+        link: KAGGLE_DATASET + 'student-performance-placement-prediction-ml',
+      },
+      {
+        title: 'Vendor Subset-Sum Matching',
+        kind: 'Dataset',
+        detail: 'Payments matched to groups of invoices at 99.2% precision.',
+        link: KAGGLE_DATASET + 'vendor-subset-sum-matching',
       },
     ],
   },

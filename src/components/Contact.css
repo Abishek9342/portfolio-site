@@ -1,59 +1,45 @@
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px 64px;
-  align-items: end;
-}
-
-.contact-section .section-title {
-  margin-bottom: 14px;
-  font-size: clamp(44px, 6.2vw, 88px);
-  line-height: 1;
-}
-
-.contact-main > p {
-  max-width: 30em;
-  font-size: 17px;
-}
-
-.contact-email {
-  display: inline-block;
-  font: 600 clamp(19px, 1.9vw, 28px) / 1.3 var(--display);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-color: var(--accent2);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
-.contact-email:hover {
-  color: var(--accent);
-}
-
-.contact-actions {
+.contact-card {
+  margin-top: 16px;
+  padding: 48px;
+  text-align: center;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-title {
+  font-size: clamp(24px, 3.4vw, 32px);
+}
+
+.contact-sub {
+  font-size: 14.5px;
+  color: var(--muted);
+  max-width: 46ch;
+  margin-top: 14px;
 }
 
 .contact-social {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
+  align-items: center;
+  gap: 0;
   margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .contact-social a {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 0;
-  font-size: 14.5px;
+  gap: 7px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--text2);
+  padding: 8px 16px;
+  transition: color 150ms ease;
+}
+
+.contact-social a:not(:last-child) {
+  border-right: 1px solid var(--border);
 }
 
 .contact-social a:hover {
@@ -61,13 +47,29 @@
 }
 
 .footer {
-  margin-top: 72px;
-  font-size: 13px;
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
   color: var(--muted);
+  padding-bottom: 32px;
 }
 
-@media (max-width: 860px) {
-  .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 560px) {
+  .contact-card {
+    padding: 36px 22px;
+  }
+  .contact-social {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .contact-social a {
+    border-right: none !important;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    align-items: center;
   }
 }
