@@ -3,6 +3,12 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-26: new resume and the huggingface.js line (LIVE, commit a7e83f7)
+
+- Resume PDF now has CRM call summarization, ADA Text Fixer and the huggingface.js contribution. This closes the open point of 25 December.
+- Publications, Hugging Face: one new line, "huggingface.js, Contribution" (pull request 3132, merged).
+- Checked live: `check-live.mjs` all OK at 1440 and 360 (11 published lines), and the live PDF is the same file as the local one.
+
 ## 2026-12-25: back to the plain design, new Publications section (LIVE)
 
 - Design of 22 December midday again (`e8e824b`): projects as text with "Details", no demo screens or story panel. Fonts, sitemap, 404 page and resume
