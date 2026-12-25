@@ -274,6 +274,12 @@ export const platforms: Platform[] = [
         detail: 'Tamil and English speech. 2 models, 1 dataset.',
         link: COLLECTION + 'ada-speech-to-text-6b2e0654e5e4258bf13d70b4',
       },
+      {
+        title: 'huggingface.js',
+        kind: 'Contribution',
+        detail: 'Added the ada-speech library to their open-source code. Merged by Hugging Face.',
+        link: 'https://github.com/huggingface/huggingface.js/pull/3132',
+      },
     ],
   },
   {
