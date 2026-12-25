@@ -3,6 +3,20 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-25: back to the plain design, new Publications section (LIVE)
+
+- Design of 22 December midday again (`e8e824b`): projects as text with "Details", no demo screens or story panel. Fonts, sitemap, 404 page and resume
+  PDF from 23 December are kept. Old `/projects/<name>` links redirect to `/#projects`.
+- Added: CRM Call Summarization (Pothys) and ADA Text Fixer (Projects).
+- Publications: cream cards like Projects. One line per launch: 3 Hugging Face collections, 3 PyPI packages, 4 Kaggle datasets. truScanner is under
+  Experience only, and its downloads are not in the PyPI total (`notCounted` in `content.ts`). Playroom has no code link.
+- Kaggle views: datasets come from `stats-worker/` every 30 minutes; notebooks and models from `src/data/kaggleViews.json`, written by
+  `node scripts/kaggle-views.mjs` before a publish (each run adds a view per page).
+- `npm run dev` reads `/api` from the live site, so the counts show on localhost.
+- Not used by the page any more, still in `public/`: `demo/`, `mic-worklet.js`, `resume-page.webp`.
+- Checked live: `check-live.mjs` all OK at 1440 and 360, old links redirect. Not tested: a real phone, Firefox, Safari.
+- OPEN: the resume PDF has neither of the two new projects.
+
 ## 2026-12-23 (later): the old tagline is back (LIVE 2026-12-23)
 
 - Owner did not like "Messy work in. Finished work out." nor its panel of sorting work, and likes "I build AI systems that ship, not
