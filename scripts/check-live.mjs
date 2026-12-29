@@ -14,7 +14,7 @@ const check = (label, ok) => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}`);
 const stats = await (await fetch(`${base}/api/stats`)).json();
 for (const site of ['huggingface', 'kaggle', 'pypi']) {
   const age = (Date.now() - Date.parse(stats[site]?.updatedAt)) / 60000;
-  check(`${site} counts are under 40 minutes old (${Math.round(age)} min)`, age < 40);
+  check(`${site} counts are under 20 minutes old (${Math.round(age)} min)`, age < 20);
 }
 
 check('PyPI total includes ada-translate', stats.pypi?.counts['package:ada-translate'] > 0);

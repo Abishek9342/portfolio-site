@@ -1,4 +1,4 @@
-// Cloudflare Worker `portfolio-stats`: every 30 minutes (cron in wrangler.jsonc) it reads the public download
+// Cloudflare Worker `portfolio-stats`: every 10 minutes (cron in wrangler.jsonc) it reads the public download
 // counts from Hugging Face, Kaggle and PyPI and stores them in KV. The site reads them through /api/stats
 // (functions/api/stats.ts). No API keys. It has no public URL. Deploy: npm run deploy:stats
 

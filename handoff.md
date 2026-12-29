@@ -7,7 +7,7 @@ checked, and whether it is live.
 
 - Kaggle's public list feed can be hours old: 245 downloads for GGA Game Gym when its page said 471. `stats-worker/index.js` now reads each dataset's own
   address (`datasets/view/<owner>/<name>`). Tested locally: total 1,607. Hugging Face and PyPI were right.
-- The worker runs on the hour and half hour, so a deploy shows on the site at its next run. `check-live.mjs` checks only the age of the counts, not whether they are right.
+- Later the same day: the worker runs every 10 minutes instead of 30 (deployed 13:21), so a deploy shows on the site at its next run. `check-live.mjs` checks only the age of the counts, not whether they are right.
 
 ## 2026-12-26: new resume and the huggingface.js line (LIVE, commit a7e83f7)
 

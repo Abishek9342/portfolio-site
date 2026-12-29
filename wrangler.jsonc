@@ -5,7 +5,7 @@
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
   "kv_namespaces": [
-    // Download counts, written every 30 minutes by stats-worker/.
+    // Download counts, written every 10 minutes by stats-worker/.
     { "binding": "STATS", "id": "d15e589ce3c040b3b9cd6e07401a730f" }
   ]
 }

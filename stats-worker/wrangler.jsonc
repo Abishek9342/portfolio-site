@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "triggers": { "crons": ["*/30 * * * *"] },
+  "triggers": { "crons": ["*/10 * * * *"] },
   "kv_namespaces": [{ "binding": "STATS", "id": "d15e589ce3c040b3b9cd6e07401a730f" }],
   "observability": { "enabled": true }
 }

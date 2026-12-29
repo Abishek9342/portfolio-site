@@ -7,7 +7,7 @@ What is on the page:
 - **First screen:** the tagline and a small working terminal ([`src/components/Terminal.tsx`](src/components/Terminal.tsx)) that takes typed commands.
 - **Experience and projects:** each with a short summary, the stack and a "Details" fold.
 - **Publications:** the paper, Hugging Face collections, PyPI packages and Kaggle datasets.
-- **Download counts:** refreshed every 30 minutes by a small Cloudflare Worker ([`stats-worker/`](stats-worker)).
+- **Download counts:** refreshed every 10 minutes by a small Cloudflare Worker ([`stats-worker/`](stats-worker)).
 
 ## Stack
 

@@ -23,7 +23,7 @@ function Logo({ id }: { id: Platform['id'] }) {
   );
 }
 
-// Written every 30 minutes by stats-worker/, served by functions/api/stats.ts.
+// Written every 10 minutes by stats-worker/, served by functions/api/stats.ts.
 type Stats = Partial<Record<Platform['id'], { counts: Record<string, number>; views?: Record<string, number>; updatedAt: string }>>;
 
 function useStats(): Stats {
