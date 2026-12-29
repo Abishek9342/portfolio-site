@@ -22,10 +22,17 @@ async function huggingface() {
   return out;
 }
 
+// The public list can be hours old (29 Dec 2026: 245 downloads when the page said 471), so it only names the datasets;
+// the numbers come from each dataset's own address. If one fails, the list's number is used for it.
 async function kaggle(views) {
   const out = {};
-  for (const d of await getJson(`https://www.kaggle.com/api/v1/datasets/list?user=${KAGGLE_USER}`)) {
-    const key = `dataset:${d.ref.split('/')[1]}`;
+  const listed = await getJson(`https://www.kaggle.com/api/v1/datasets/list?user=${KAGGLE_USER}`);
+  const fresh = await Promise.all(listed.map((d) => getJson(`https://www.kaggle.com/api/v1/datasets/view/${d.ref}`).catch((error) => {
+    console.error('kaggle', String(error));
+    return d;
+  })));
+  for (const [i, d] of fresh.entries()) {
+    const key = `dataset:${listed[i].ref.split('/')[1]}`;
     out[key] = d.downloadCount ?? 0;
     views[key] = d.viewCount ?? 0;
   }
