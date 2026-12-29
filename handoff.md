@@ -3,6 +3,11 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-29: "Try it live" on the five ADA cards (LIVE)
+
+- Projects: the first, filled button on each ADA card opens the ADA Playground on Hugging Face. One constant, `TRY_ADA` in `content.ts`. `check-live.mjs` expects 5 of these links.
+- Checked on localhost at 1440 and 360: no errors, no sideways scroll, types fine. Then deployed and checked live with `check-live.mjs`.
+
 ## 2026-12-29: speech-to-speech and voices added (LIVE)
 
 - Projects: two new cards, ADA Speech-to-Speech (first) and ADA Text-to-Speech (both voice models). Numbers are from the public model cards.

@@ -33,6 +33,7 @@ for (const width of [1440, 360]) {
   check(`${width}: ADA-Translate card shown`, await p.evaluate(() => document.body.innerText.includes('ADA-Translate Paalam: Tamil and English Translation')));
   check(`${width}: ADA Text Fixer card shown`, await p.evaluate(() => document.querySelector('#projects').innerText.includes('ADA Text Fixer: Readable Tamil and English')));
   check(`${width}: speech-to-speech and voices cards shown`, await p.evaluate(() => { const t = document.querySelector('#projects').innerText; return t.includes('ADA Speech-to-Speech: Speak Tamil, Hear English') && t.includes('ADA Text-to-Speech: Tamil and English Voices'); }));
+  check(`${width}: 5 links to the ADA Playground`, await p.evaluate(() => document.querySelectorAll('#projects a[href="https://huggingface.co/spaces/abishek-aiml/ada-playground"]').length === 5));
   check(`${width}: no Playroom code link`, await p.evaluate(() => !document.documentElement.innerHTML.includes('github.com/Abishek9342/Playroom')));
   check(`${width}: truScanner under Experience only`, await p.evaluate(() => /truScanner/.test(document.querySelector('#experience').innerText) && !/truscanner/i.test(document.querySelector('#publications').innerText)));
   check(`${width}: CRM project shown`, await p.evaluate(() => document.querySelector('#experience').innerText.includes('CRM Call Summarization')));

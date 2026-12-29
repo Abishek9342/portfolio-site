@@ -23,7 +23,7 @@ export function Projects() {
               <Tags tags={p.tags} />
               <div className="own-links">
                 {p.links.map((l) => (
-                  <a href={l.href} target="_blank" rel="noreferrer" key={l.href}>
+                  <a className={l.main ? 'main' : undefined} href={l.href} target="_blank" rel="noreferrer" key={l.href}>
                     {l.label}
                     <ArrowUpRightIcon size={11} />
                   </a>

@@ -60,6 +60,16 @@
   background: var(--surf-hover);
 }
 
+.own-links a.main {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.own-links a.main:hover {
+  opacity: 0.88;
+}
+
 .own-facts {
   display: flex;
   flex-direction: column;

@@ -28,7 +28,7 @@ export type WorkProject = {
 export type OwnProject = WorkProject & {
   kind: string;
   facts: { value: string; label: string }[];
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; main?: boolean }[]; // main: the filled button
 };
 
 export type Experience = {
@@ -129,6 +129,9 @@ export const experience: Experience[] = [
   },
 ];
 
+// Every ADA model in the browser, nothing to install.
+const TRY_ADA = { label: 'Try it live', href: 'https://huggingface.co/spaces/abishek-aiml/ada-playground', main: true };
+
 export const ownProjects: OwnProject[] = [
   {
     title: 'ADA Speech-to-Speech: Speak Tamil, Hear English',
@@ -146,6 +149,7 @@ export const ownProjects: OwnProject[] = [
       { value: '3 s', label: 'or so from the end of a sentence to the spoken answer, on a laptop CPU' },
     ],
     links: [
+      TRY_ADA,
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-speech-to-speech-6b3326d396294262d3c0ba76' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
     ],
@@ -166,6 +170,7 @@ export const ownProjects: OwnProject[] = [
       { value: '539 h', label: 'of public speech used for training' },
     ],
     links: [
+      TRY_ADA,
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-speech-to-text-6b2e0654e5e4258bf13d70b4' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
     ],
@@ -186,6 +191,7 @@ export const ownProjects: OwnProject[] = [
       { value: '107 MB', label: 'to download, and it runs offline' },
     ],
     links: [
+      TRY_ADA,
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-text-fixer-6b2dff6d974774185ca5c076' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
     ],
@@ -206,6 +212,7 @@ export const ownProjects: OwnProject[] = [
       { value: '233,844', label: 'human-translated sentence pairs used for training' },
     ],
     links: [
+      TRY_ADA,
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-translate' },
     ],
@@ -225,6 +232,7 @@ export const ownProjects: OwnProject[] = [
       { value: '28M', label: 'parameters in each voice of the Tamil and English model' },
     ],
     links: [
+      TRY_ADA,
       { label: 'Tamil and English', href: 'https://huggingface.co/collections/abishek-aiml/ada-text-to-speech-6b3132bc310ffb9c756de771' },
       { label: 'Tiny English', href: 'https://huggingface.co/collections/abishek-aiml/ada-text-to-speech-tiny-6b3132bd39802059d43b9bf0' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
