@@ -3,6 +3,10 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-29: new resume PDF, shorter and crisper (LIVE)
+
+- `public/Abishek-resume.pdf` replaced. The finance platform text says "more than 800 automated tests", same as the resume.
+
 ## 2026-12-29: GGA Game Gym in the Kaggle list (LIVE)
 
 - First line of the Kaggle card, newest first like the others. `check-live.mjs` now expects 12 published lines.
