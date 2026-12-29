@@ -316,6 +316,12 @@ export const platforms: Platform[] = [
     countLabel: 'dataset downloads, all time',
     items: [
       {
+        title: 'GGA Game Gym',
+        kind: 'Dataset',
+        detail: '11 browser games with scores, for testing AI agents.',
+        link: KAGGLE_DATASET + 'gga-game-gym',
+      },
+      {
         title: 'Agent Failure Atlas 2026',
         kind: 'Dataset',
         detail: '2,202 AI-agent runs labelled with 30 kinds of failure.',
