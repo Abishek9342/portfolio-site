@@ -131,6 +131,26 @@ export const experience: Experience[] = [
 
 export const ownProjects: OwnProject[] = [
   {
+    title: 'ADA Speech-to-Speech: Speak Tamil, Hear English',
+    kind: 'Open-source AI model',
+    tags: ['PyTorch', 'CTranslate2', 'ONNX', 'Hugging Face', 'Python'],
+    summary:
+      'A voice interpreter between Tamil and English that runs offline on a laptop, with no GPU. It **translates better than SeamlessM4T v2 large in both directions**, at a third of its size.',
+    description:
+      "Built and released an **open-source voice interpreter** that joins six of my own models: speech to text, text fixer, two translators and two voices, 770M parameters in all. Speak into the microphone or give it a recording, and it answers sentence by sentence, **without the voice ever leaving the computer**. On the public FLEURS test its translations score **50.7 against 48.1** from Tamil and **52.4 against 50.9** from English (chrF++) next to Meta's SeamlessM4T v2 large, and both leads are statistically clear.",
+    link: 'https://huggingface.co/collections/abishek-aiml/ada-speech-to-speech-6b3326d396294262d3c0ba76',
+    // Public model card: 2.6 s from Tamil, 3.1 s from English, for recordings; the microphone adds 0.5 s.
+    facts: [
+      { value: '50.7', label: 'translation score from Tamil to English (SeamlessM4T v2 large: 48.1)' },
+      { value: '52.4', label: 'translation score from English to Tamil (SeamlessM4T v2 large: 50.9)' },
+      { value: '3 s', label: 'or so from the end of a sentence to the spoken answer, on a laptop CPU' },
+    ],
+    links: [
+      { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-speech-to-speech-6b3326d396294262d3c0ba76' },
+      { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
+    ],
+  },
+  {
     title: 'ADA: Tamil and English Speech Models',
     kind: 'Open-source AI model',
     tags: ['PyTorch', 'Whisper', 'CTranslate2', 'Hugging Face', 'Python'],
@@ -188,6 +208,26 @@ export const ownProjects: OwnProject[] = [
     links: [
       { label: 'Hugging Face', href: 'https://huggingface.co/collections/abishek-aiml/ada-translate-paalam-6b25066e630f7725a80e952c' },
       { label: 'PyPI', href: 'https://pypi.org/project/ada-translate' },
+    ],
+  },
+  {
+    title: 'ADA Text-to-Speech: Tamil and English Voices',
+    kind: 'Open-source AI model',
+    tags: ['PyTorch', 'VITS', 'ONNX', 'Hugging Face', 'Python'],
+    summary:
+      'Voices that read Tamil and English aloud on a laptop CPU. The tiny English one is a 21 MB file, and in every clarity test it was **clearer than Piper, a popular open voice three times its size**.',
+    description:
+      "Trained and released **two open-source voice models**. The 28M model speaks Tamil and English, reads English words inside a Tamil sentence, and runs about 6 times faster than real time. The 4.5M model is English only, needs just onnxruntime and numpy, and runs **about 150 times faster than real time**. Clarity was measured by letting two speech recognizers write down what each voice said. There the tiny voice showed **no clear difference to Kitten TTS, Pocket TTS and Supertonic 3**, which are 78 to 398 MB. Every test sentence and score is published.",
+    link: 'https://huggingface.co/collections/abishek-aiml/ada-text-to-speech-6b3132bc310ffb9c756de771',
+    facts: [
+      { value: '21 MB', label: 'for the tiny English voice (Piper: 63 MB)' },
+      { value: '150x', label: 'faster than real time on a laptop CPU, for the tiny voice' },
+      { value: '28M', label: 'parameters in each voice of the Tamil and English model' },
+    ],
+    links: [
+      { label: 'Tamil and English', href: 'https://huggingface.co/collections/abishek-aiml/ada-text-to-speech-6b3132bc310ffb9c756de771' },
+      { label: 'Tiny English', href: 'https://huggingface.co/collections/abishek-aiml/ada-text-to-speech-tiny-6b3132bd39802059d43b9bf0' },
+      { label: 'PyPI', href: 'https://pypi.org/project/ada-speech' },
     ],
   },
   {
@@ -257,6 +297,24 @@ export const platforms: Platform[] = [
     countLabel: 'downloads, all time',
     items: [
       {
+        title: 'ADA Speech-to-Speech',
+        kind: 'Collection',
+        detail: 'Speak Tamil, hear English, and back. Six models in one.',
+        link: COLLECTION + 'ada-speech-to-speech-6b3326d396294262d3c0ba76',
+      },
+      {
+        title: 'ADA Text-to-Speech',
+        kind: 'Collection',
+        detail: 'Tamil and English voices. 1 model, 2 datasets.',
+        link: COLLECTION + 'ada-text-to-speech-6b3132bc310ffb9c756de771',
+      },
+      {
+        title: 'ADA Text-to-Speech Tiny',
+        kind: 'Collection',
+        detail: 'A 21 MB English voice. 1 model, 2 datasets.',
+        link: COLLECTION + 'ada-text-to-speech-tiny-6b3132bd39802059d43b9bf0',
+      },
+      {
         title: 'ADA Text Fixer',
         kind: 'Collection',
         detail: 'Punctuation, capitals and digits. 1 model, 2 datasets.',
@@ -289,6 +347,18 @@ export const platforms: Platform[] = [
     countLabel: 'downloads, last 180 days',
     notCounted: 'package:truscanner', // shown under Experience only
     items: [
+      {
+        title: 'ADA Speech-to-Speech',
+        kind: 'Package',
+        detail: 'pip install "ada-speech[s2s]"',
+        link: 'https://pypi.org/project/ada-speech',
+      },
+      {
+        title: 'ADA Text-to-Speech',
+        kind: 'Package',
+        detail: 'pip install "ada-speech[tts]"',
+        link: 'https://pypi.org/project/ada-speech',
+      },
       {
         title: 'ADA Text Fixer',
         kind: 'Package',

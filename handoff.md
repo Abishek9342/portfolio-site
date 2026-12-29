@@ -3,6 +3,11 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-29: speech-to-speech and voices added (LIVE)
+
+- Projects: two new cards, ADA Speech-to-Speech (first) and ADA Text-to-Speech (both voice models). Numbers are from the public model cards.
+- Publications: three new Hugging Face collections and two PyPI lines (`ada-speech[s2s]`, `ada-speech[tts]`). `check-live.mjs` expects 17 lines and 15 Details.
+
 ## 2026-12-29: new resume PDF, shorter and crisper (LIVE)
 
 - `public/Abishek-resume.pdf` replaced. The finance platform text says "more than 800 automated tests", same as the resume.
