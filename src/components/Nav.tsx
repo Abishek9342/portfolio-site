@@ -10,6 +10,8 @@ const links = [
   { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
+const BLOG = 'https://ada-blog.pages.dev/';
+
 export function Nav() {
   const [active, setActive] = useState('top');
   const [open, setOpen] = useState(false);
@@ -61,6 +63,9 @@ export function Nav() {
               {link.label}
             </a>
           ))}
+          <a href={BLOG} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+            Blog
+          </a>
         </nav>
       </div>
     </header>

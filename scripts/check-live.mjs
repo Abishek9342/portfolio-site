@@ -50,7 +50,8 @@ for (const width of [1440, 360]) {
   check(`${width}: all ${opened.length} Details open`, opened.length === 15 && opened.every(Boolean));
   const pubs = await p.evaluate(() => ({ groups: document.querySelectorAll('.pub-total strong').length, rows: document.querySelectorAll('.pub-items li').length, totals: [...document.querySelectorAll('.pub-total strong')].map((e) => e.textContent), hf: !!document.querySelector('#contact a[href="https://huggingface.co/abishek-aiml"]') }));
   check(`${width}: 17 published lines, 4 rounded totals, Hugging Face in contact (${JSON.stringify(pubs)})`, pubs.rows === 17 && pubs.totals.every((t) => /^[\d,]+0\+$/.test(t)) && pubs.groups === 4 && pubs.hf);
-  check(`${width}: nav order matches page order`, await p.evaluate(() => { const ids = [...document.querySelectorAll('#site-nav a')].map((a) => a.hash.slice(1)); const tops = ids.map((id) => document.getElementById(id)?.offsetTop ?? -1); return tops.every((t, i) => t >= 0 && (i === 0 || t > tops[i - 1])); }));
+  check(`${width}: nav order matches page order`, await p.evaluate(() => { const ids = [...document.querySelectorAll('#site-nav a[href^="#"]')].map((a) => a.hash.slice(1)); const tops = ids.map((id) => document.getElementById(id)?.offsetTop ?? -1); return tops.every((t, i) => t >= 0 && (i === 0 || t > tops[i - 1])); }));
+  check(`${width}: Blog in the menu`, await p.evaluate(() => !!document.querySelector('#site-nav a[href="https://ada-blog.pages.dev/"]')));
   check(`${width}: no "updated" tag`, await p.evaluate(() => !/counts updated/i.test(document.body.innerText)));
   check(`${width}: Buddy is gone`, await p.evaluate(() => !/buddy/i.test(document.body.innerText)));
   await p.close();

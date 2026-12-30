@@ -3,6 +3,11 @@
 Newest entry first. Add an entry for every change session: what changed, where it was
 checked, and whether it is live.
 
+## 2026-12-30: "Blog" in the menu (LIVE)
+
+- Last entry of the menu opens the new blog, https://ada-blog.pages.dev, in a new tab. `check-live.mjs` expects it.
+- Checked on localhost at 1440, 800 and 360: no errors, no sideways scroll, types fine.
+
 ## 2026-12-29: "Try it live" on the five ADA cards (LIVE)
 
 - Projects: the first, filled button on each ADA card opens the ADA Playground on Hugging Face. One constant, `TRY_ADA` in `content.ts`. `check-live.mjs` expects 5 of these links.
